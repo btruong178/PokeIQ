@@ -1,0 +1,26 @@
+.sb-raw-homepage .section {
+    min-height: 100vh;
+}
+
+.sb-raw-about .about-page {
+    min-height: 100vh;
+}
+
+.sb-bottom-footer footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+}
+
+.sb-raw-form .form-container {
+    min-height: 100vh;
+}
+
+.sb-smaller-type .draggable-type {
+    width: 15rem;
+    height: 4rem;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
