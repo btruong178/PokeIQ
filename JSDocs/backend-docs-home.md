@@ -18,3 +18,12 @@ The backend is responsible for serving API endpoints, interacting with DynamoDB,
 - DynamoDB API routes
 - DynamoDB service layer
 - Utility helpers
+
+
+## Local database
+
+Run `npm run docker:dev -- --build` from the repository root. The backend waits for DynamoDB Local and creates `pokemon` and `types` before opening its HTTP port. The Compose endpoint is `http://dynamodb-local:8000`. The client supplies dummy signing values and never loads AWS credentials in local mode.
+
+Use `/dynamoDB-api/health-check` to confirm connectivity. The local tables start empty; run `npm run docker:seed` to populate both from PokeAPI. The local-only entry points are `apps/api/src/dynamodb/local/init.js` and `apps/api/src/dynamodb/local/seed.js`; the backend runs initialization at startup but never seeds automatically.
+
+AWS mode is explicit. It requires a region, two configured table names, and runtime-provided AWS authentication. It never runs local table initialization.

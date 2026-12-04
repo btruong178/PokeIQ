@@ -1,0 +1,29 @@
+name: pokeiq
+
+services:
+  frontend:
+    build:
+      context: ../apps/web
+      dockerfile: Dockerfile
+    restart: always
+    environment:
+      HOST: "0.0.0.0"
+      POKEIQ_API_PROXY: http://backend:80
+    ports:
+      - 3000:3000
+    depends_on:
+      - backend
+  backend:
+    build:
+      context: ../apps/api
+      dockerfile: Dockerfile
+      target: production
+    restart: always
+    environment:
+      DYNAMODB_MODE: aws
+      PORT: "80"
+      AWS_REGION: "${AWS_REGION:?Set AWS_REGION for AWS Compose}"
+      DYNAMODB_TABLE_NAME_POKEMON: "${DYNAMODB_TABLE_NAME_POKEMON:?Set DYNAMODB_TABLE_NAME_POKEMON for AWS Compose}"
+      DYNAMODB_TABLE_NAME_TYPES: "${DYNAMODB_TABLE_NAME_TYPES:?Set DYNAMODB_TABLE_NAME_TYPES for AWS Compose}"
+    ports:
+      - 80:80

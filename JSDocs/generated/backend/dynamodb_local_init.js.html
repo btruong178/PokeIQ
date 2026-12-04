@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <meta charset="utf-8">
+    <title>dynamodb/local/init.js - Documentation</title>
+    
+    
+    <script src="scripts/prettify/prettify.js"></script>
+    <script src="scripts/prettify/lang-css.js"></script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc.css">
+    <script src="scripts/nav.js" defer></script>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<input type="checkbox" id="nav-trigger" class="nav-trigger" />
+<label for="nav-trigger" class="navicon-button x">
+  <div class="navicon"></div>
+</label>
+
+<label for="nav-trigger" class="overlay"></label>
+
+<nav >
+    
+    
+    <h2><a href="index.html">Home</a></h2><h3>Classes</h3><ul><li><a href="module-DynamoDB.DynamoDBService.html">DynamoDBService</a><ul class='methods'><li data-type='method'><a href="module-DynamoDB.DynamoDBService.html#batchPutItems">batchPutItems</a></li><li data-type='method'><a href="module-DynamoDB.DynamoDBService.html#getItem">getItem</a></li><li data-type='method'><a href="module-DynamoDB.DynamoDBService.html#healthCheck">healthCheck</a></li></ul></li><li></li></ul><h3>Modules</h3><ul><li><a href="module-DynamoDB.html">DynamoDB</a></li><li><a href="module-DynamoDB-API.html">DynamoDB-API</a><ul class='methods'><li data-type='method'><a href="module-DynamoDB-API.html#.handleDamageRelations">handleDamageRelations</a></li><li data-type='method'><a href="module-DynamoDB-API.html#.handleHealthCheck">handleHealthCheck</a></li><li data-type='method'><a href="module-DynamoDB-API.html#.handleRandomPokemon">handleRandomPokemon</a></li></ul></li><li><a href="module-DynamoDBConfig.html">DynamoDBConfig</a><ul class='methods'><li data-type='method'><a href="module-DynamoDBConfig.html#.getDynamoDBConfig">getDynamoDBConfig</a></li></ul></li><li><a href="module-DynamoDBLocalInit.html">DynamoDBLocalInit</a><ul class='methods'><li data-type='method'><a href="module-DynamoDBLocalInit.html#~ensureTable">ensureTable</a></li><li data-type='method'><a href="module-DynamoDBLocalInit.html#~waitForDatabase">waitForDatabase</a></li></ul></li><li><a href="module-DynamoDBLocalSeed.html">DynamoDBLocalSeed</a><ul class='methods'><li data-type='method'><a href="module-DynamoDBLocalSeed.html#~fetchDataset">fetchDataset</a></li><li data-type='method'><a href="module-DynamoDBLocalSeed.html#~fetchRecord">fetchRecord</a></li><li data-type='method'><a href="module-DynamoDBLocalSeed.html#~main">main</a></li></ul></li><li><a href="module-Logger.html">Logger</a></li><li><a href="module-Server.html">Server</a></li><li><a href="module-StringUtils.html">StringUtils</a></li></ul>
+    
+</nav>
+
+<div id="main">
+    
+    <h1 class="page-title">dynamodb/local/init.js</h1>
+    
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>/**
+ * @file Creates and validates the tables required by DynamoDB Local. Never runs in AWS mode.
+ * @module DynamoDBLocalInit
+ */
+import { setTimeout as delay } from 'node:timers/promises';
+import { CreateTableCommand, DescribeTableCommand, DynamoDBClient, ListTablesCommand, waitUntilTableExists } from '@aws-sdk/client-dynamodb';
+import { getDynamoDBConfig } from '../config.js';
+
+const config = getDynamoDBConfig();
+if (config.mode !== 'local') {
+    throw new Error('Local table initialization cannot run in AWS mode.');
+}
+const client = new DynamoDBClient({ ...config.client, maxAttempts: 1 });
+
+/**
+ * Waits for DynamoDB Local to start accepting requests.
+ * @returns {Promise&lt;void>} Resolves when the database responds.
+ * @throws {Error} If the database remains unavailable after all retries.
+ */
+async function waitForDatabase() {
+    for (let attempt = 1; attempt &lt;= 30; attempt += 1) {
+        try {
+            await client.send(new ListTablesCommand({ Limit: 1 }), { abortSignal: AbortSignal.timeout(1000) });
+            return;
+        } catch (error) {
+            if (attempt === 30) {
+                throw new Error('DynamoDB Local is not reachable. Check that it is running and DYNAMODB_ENDPOINT is correct.', { cause: error });
+            }
+            await delay(1000);
+        }
+    }
+}
+
+/**
+ * Creates a table if needed and validates its existing partition key.
+ * @param {string} TableName - Configured DynamoDB table name.
+ * @param {string} key - Partition key attribute name.
+ * @param {("N"|"S")} type - DynamoDB number or string attribute type.
+ * @returns {Promise&lt;void>} Resolves once the expected table is ready.
+ * @throws {Error} If the table cannot be created or its schema differs.
+ */
+async function ensureTable(TableName, key, type) {
+    try {
+        await client.send(new CreateTableCommand({
+            TableName,
+            AttributeDefinitions: [{ AttributeName: key, AttributeType: type }],
+            KeySchema: [{ AttributeName: key, KeyType: 'HASH' }],
+            BillingMode: 'PAY_PER_REQUEST',
+        }));
+    } catch (error) {
+        if (error.name !== 'ResourceInUseException') throw error;
+    }
+    await waitUntilTableExists(
+        { client, maxWaitTime: 15, minDelay: 1, maxDelay: 2 }, { TableName },
+    );
+    const { Table: schema } = await client.send(new DescribeTableCommand({ TableName }));
+    if (!schema || schema.KeySchema?.length !== 1
+        || schema.KeySchema[0].AttributeName !== key || schema.KeySchema[0].KeyType !== 'HASH'
+        || !schema.AttributeDefinitions?.some(attr => attr.AttributeName === key &amp;&amp; attr.AttributeType === type)) {
+        throw new Error(`Existing local table ${TableName} does not match the expected key schema.`);
+    }
+    console.log(`Local table ready: ${TableName}`);
+}
+
+try {
+    await waitForDatabase();
+    await ensureTable(config.tables.pokemon, 'id', 'N');
+    await ensureTable(config.tables.types, 'name', 'S');
+} finally {
+    client.destroy();
+}
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+    
+    
+</div>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 4.0.5</a> on Fri Dec 04 2026 18:18:07 GMT-0500 (Eastern Standard Time) using the <a href="https://github.com/clenemt/docdash">docdash</a> theme.
+</footer>
+
+<script>prettyPrint();</script>
+<script src="scripts/polyfill.js"></script>
+<script src="scripts/linenumber.js"></script>
+
+
+
+</body>
+</html>
