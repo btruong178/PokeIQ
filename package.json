@@ -7,9 +7,9 @@
   "scripts": {
     "jsdocs": "node JSDocs/build.cjs",
     "storybook": "npm --prefix apps/web run storybook --",
-    "docker:dev": "docker compose -f infra/compose.dev.yaml up -d",
+    "docker:dev": "node scripts/docker-dev.mjs",
     "docker:down": "docker compose -f infra/compose.dev.yaml down",
-    "docker:reset": "docker compose -f infra/compose.dev.yaml down --rmi local --volumes && printf '%s\\n' 'PokeIQ dev reset complete. Local DynamoDB data was deleted.' 'Rebuild: npm run docker:dev -- --build' 'Required before playing: npm run docker:seed'",
+    "docker:reset": "docker compose -f infra/compose.dev.yaml down --rmi all --volumes --remove-orphans && printf '%s\\n' 'PokeIQ dev reset complete. Dev containers, service images, networks, and volumes were removed.' 'Bind-mounted source files and shared Docker build cache were left untouched.' 'Rebuild and seed: npm run docker:dev -- --build'",
     "storybook:build": "npm --prefix apps/web run storybook:build --",
     "docker:logs": "docker compose -f infra/compose.dev.yaml logs --tail=100",
     "docker:seed": "docker compose -f infra/compose.dev.yaml exec -T backend npm run dynamodb:seed:local"

@@ -1,4 +1,4 @@
-name: pokeiq
+name: pokeiq-dev
 
 services:
   frontend:
