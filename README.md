@@ -6,30 +6,33 @@ The app uses React, Express, and [PokeAPI](https://pokeapi.co/). Local developme
 
 ## Run locally
 
-Install Docker with Compose v2 and Node.js 24 with npm. Start Docker, then run this from the repository root:
+Install Docker with Compose v2 and Node.js 24 with npm. Start Docker, then run these commands from the repository root:
 
 ```bash
 npm run docker:dev -- --build
+npm run docker:seed
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Docker starts the frontend, backend, and local database.
+Open [http://localhost:3000](http://localhost:3000). Docker starts the frontend, backend, and local database in the `pokeiq-dev` Compose project.
 
 ### Load quiz data
 
-On a fresh database, run `npm run docker:seed` from the repository root before playing. It loads all 18 types and Pokémon IDs 1–1025 from PokeAPI in one run, with no prompts. You need internet access but no AWS credentials. You can rerun it safely; records are replaced by their keys, not duplicated.
+The backend initializes the local tables at startup. Run `npm run docker:seed` separately to initialize or validate the tables and load all 18 types and Pokémon IDs 1–1025 from PokeAPI. Seeding requires internet access but no AWS credentials. You can rerun it safely; records are replaced by their keys, not duplicated.
 
 ### Everyday commands
 
 | Command | What it does |
 | --- | --- |
 | `npm run docker:dev` | Start the dev stack again |
+| `npm run docker:dev -- --build` | Build and start the dev stack |
+| `npm run docker:seed` | Initialize and seed local DynamoDB |
 | `npm run docker:logs` | Check logs if startup fails |
 | `npm run docker:down` | Stop the stack without deleting local data |
-| `npm run docker:reset` | Delete dev containers, locally built images, and all local DynamoDB data |
+| `npm run docker:reset` | Remove PokeIQ dev containers, locally built service images, networks, and volumes |
 
-**Warning:** Reset permanently deletes local database contents. Rebuild with `npm run docker:dev -- --build`, then run `npm run docker:seed` before playing. The tables are recreated empty; nothing is seeded automatically. Docker can still reuse its build cache.
+**Warning:** Reset permanently deletes local DynamoDB data and Compose-managed volumes.
 
-If a port is busy, try `POKEIQ_FRONTEND_PORT=3001 POKEIQ_BACKEND_PORT=8081 npm run docker:dev -- --build` and open [http://localhost:3001](http://localhost:3001).
+If a port is busy, try `POKEIQ_FRONTEND_PORT=3001 POKEIQ_BACKEND_PORT=8081 npm run docker:dev -- --build` and open [http://localhost:3001](http://localhost:3001). To change the default ports, edit the `ports` entries for `frontend` and `backend` in `infra/compose.dev.yaml`; the defaults are `3000` and `8080`, respectively.
 
 ## Project layout
 
