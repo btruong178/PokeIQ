@@ -1,7 +1,6 @@
 {
   "plugins": [
-    "plugins/markdown",
-    "node_modules/better-docs/component"
+    "plugins/markdown"
   ],
   "tags": {
     "allowUnknownTags": [
@@ -11,13 +10,13 @@
   },
   "source": {
     "include": [
-      "backend"
+      "apps/api/src"
     ],
     "includePattern": ".+\\.(js|jsx)$",
-    "excludePattern": "(node_modules|build|dist|coverage|seed)"
+    "excludePattern": "(node_modules|[/\\\\](build|dist|coverage)[/\\\\]|\\.test\\.[jt]sx?$|[/\\\\]setupTests\\.js$)"
   },
   "opts": {
-    "destination": "docs/backend",
+    "destination": "JSDocs/generated/backend",
     "recurse": true,
     "encoding": "utf8",
     "template": "./node_modules/docdash"

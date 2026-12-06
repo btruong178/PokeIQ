@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <meta charset="utf-8">
+    <title>features/damage-relations-quiz/logic/quiz-response-reducer.js - Documentation</title>
+    
+    
+    <script src="scripts/prettify/prettify.js"></script>
+    <script src="scripts/prettify/lang-css.js"></script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc.css">
+    <script src="scripts/nav.js" defer></script>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<input type="checkbox" id="nav-trigger" class="nav-trigger" />
+<label for="nav-trigger" class="navicon-button x">
+  <div class="navicon"></div>
+</label>
+
+<label for="nav-trigger" class="overlay"></label>
+
+<nav >
+    
+    
+    <h2><a href="index.html">Home</a></h2><h3>Modules</h3><ul><li><a href="module-App.html">App</a><ul class='methods'><li data-type='method'><a href="module-App.html#.App">App</a></li></ul></li><li><a href="module-Backend-Utils.html">Backend-Utils</a><ul class='methods'><li data-type='method'><a href="module-Backend-Utils.html#.CheckBackend">CheckBackend</a></li><li data-type='method'><a href="module-Backend-Utils.html#.ErrorModal">ErrorModal</a></li><li data-type='method'><a href="module-Backend-Utils.html#.ServiceDown">ServiceDown</a></li><li data-type='method'><a href="module-Backend-Utils.html#.useIsMobile">useIsMobile</a></li><li data-type='method'><a href="module-Backend-Utils.html#~defaultHealthCheck">defaultHealthCheck</a></li></ul></li><li><a href="module-DamageRelations-Logic.html">DamageRelations-Logic</a><ul class='methods'><li data-type='method'><a href="module-DamageRelations-Logic.html#~fetchDualTypeData">fetchDualTypeData</a></li><li data-type='method'><a href="module-DamageRelations-Logic.html#~fetchRandomPokemon">fetchRandomPokemon</a></li><li data-type='method'><a href="module-DamageRelations-Logic.html#~fetchSingleTypeData">fetchSingleTypeData</a></li><li data-type='method'><a href="module-DamageRelations-Logic.html#~getRandomDualType">getRandomDualType</a></li><li data-type='method'><a href="module-DamageRelations-Logic.html#~getRandomSingleType">getRandomSingleType</a></li></ul></li><li><a href="module-DamageRelations-Logic-Handlers.html">DamageRelations-Logic-Handlers</a><ul class='methods'><li data-type='method'><a href="module-DamageRelations-Logic-Handlers.html#~getDualTypeDataRandom">getDualTypeDataRandom</a></li><li data-type='method'><a href="module-DamageRelations-Logic-Handlers.html#~getRandomPokemonData">getRandomPokemonData</a></li><li data-type='method'><a href="module-DamageRelations-Logic-Handlers.html#~getSingleTypeDataRandom">getSingleTypeDataRandom</a></li></ul></li><li><a href="module-DamageRelations-Quiz.html">DamageRelations-Quiz</a><ul class='methods'><li data-type='method'><a href="module-DamageRelations-Quiz.html#.DamageRelationsForm">DamageRelationsForm</a></li><li data-type='method'><a href="module-DamageRelations-Quiz.html#.DamageRelationsHeader">DamageRelationsHeader</a></li><li data-type='method'><a href="module-DamageRelations-Quiz.html#.DamageRelationsQuiz">DamageRelationsQuiz</a></li></ul></li><li><a href="module-DamageRelations-ReactDND.html">DamageRelations-ReactDND</a><ul class='methods'><li data-type='method'><a href="module-DamageRelations-ReactDND.html#.CustomDragLayer">CustomDragLayer</a></li><li data-type='method'><a href="module-DamageRelations-ReactDND.html#.DraggableType">DraggableType</a></li><li data-type='method'><a href="module-DamageRelations-ReactDND.html#.DropZone">DropZone</a></li><li data-type='method'><a href="module-DamageRelations-ReactDND.html#.TypeEffectivenessZones">TypeEffectivenessZones</a></li><li data-type='method'><a href="module-DamageRelations-ReactDND.html#.UnSelectedButtons">UnSelectedButtons</a></li><li data-type='method'><a href="module-DamageRelations-ReactDND.html#.UnSelectedModal">UnSelectedModal</a></li></ul></li><li><a href="module-DamageRelations-Reducers.html">DamageRelations-Reducers</a><ul class='methods'><li data-type='method'><a href="module-DamageRelations-Reducers.html#~userResponseReducer">userResponseReducer</a></li></ul></li><li><a href="module-FrontendEntry.html">FrontendEntry</a></li><li><a href="module-Pages.html">Pages</a><ul class='methods'><li data-type='method'><a href="module-Pages.html#.About">About</a></li><li data-type='method'><a href="module-Pages.html#.Footer">Footer</a></li><li data-type='method'><a href="module-Pages.html#.Header">Header</a></li><li data-type='method'><a href="module-Pages.html#.Homepage">Homepage</a></li></ul></li><li><a href="module-QuizInstructions.html">QuizInstructions</a><ul class='methods'><li data-type='method'><a href="module-QuizInstructions.html#~HowToPlayModal">HowToPlayModal</a></li></ul></li><li><a href="module-QuizPopovers.html">QuizPopovers</a><ul class='methods'><li data-type='method'><a href="module-QuizPopovers.html#.ClickPopover">ClickPopover</a></li><li data-type='method'><a href="module-QuizPopovers.html#.HoverPopover">HoverPopover</a></li></ul></li><li><a href="module-WebVitals.html">WebVitals</a><ul class='methods'><li data-type='method'><a href="module-WebVitals.html#~reportWebVitals">reportWebVitals</a></li></ul></li><li><a href="module-storybook_Damage-Relations-Quiz_Components_Form.html">storybook/Damage-Relations-Quiz/Components/Form</a></li><li><a href="module-storybook_Damage-Relations-Quiz_Components_Header.html">storybook/Damage-Relations-Quiz/Components/Header</a></li><li><a href="module-storybook_Damage-Relations-Quiz_React-dnd_Draggable-Types.html">storybook/Damage-Relations-Quiz/React-dnd/Draggable-Types</a></li><li><a href="module-storybook_Damage-Relations-Quiz_React-dnd_Dropzone.html">storybook/Damage-Relations-Quiz/React-dnd/Dropzone</a></li><li><a href="module-storybook_Pages_about.html">storybook/Pages/about</a></li><li><a href="module-storybook_Pages_footer.html">storybook/Pages/footer</a></li><li><a href="module-storybook_Pages_header.html">storybook/Pages/header</a></li><li><a href="module-storybook_Pages_homepage.html">storybook/Pages/homepage</a></li><li><a href="module-storybook_utilities_Check-Backend.html">storybook/utilities/Check-Backend</a></li><li><a href="module-storybook_utilities_Error-Modal.html">storybook/utilities/Error-Modal</a></li><li><a href="module-storybook_utilities_Service-Down.html">storybook/utilities/Service-Down</a></li></ul><h3>Global</h3><ul><li><a href="global.html#getPreviewPositionStyle">getPreviewPositionStyle</a></li></ul>
+    
+</nav>
+
+<div id="main">
+    
+    <h1 class="page-title">features/damage-relations-quiz/logic/quiz-response-reducer.js</h1>
+    
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>/**
+ * @file Module that define the reducer functions for the Damage Relations Quiz.
+ * @module DamageRelations-Reducers
+ */
+
+
+/**
+ * @typedef {Object} responseState
+ * @property {Object} unSelected - Holds the unselected multipliers
+ * @property {string[]} unSelected.N/A - Array of unselected types
+ * @property {Object} Immune-To - Holds the immune multipliers
+ * @property {string[]} Immune-To.x0 - Array of immune types
+ * @property {Object} Resistant-To - Holds the resistant multipliers
+ * @property {string[]} Resistant-To.x0.5 - Array of types resistant with x0.5 multiplier
+ * @property {string[]} Resistant-To.x0.25 - Array of types resistant with x0.25 multiplier
+ * @property {Object} Normally-Damaged - Holds the normally damaged multipliers
+ * @property {string[]} Normally-Damaged.x1 - Array of normally damaged types
+ * @property {Object} Weak-To - Holds the weak multipliers
+ * @property {string[]} Weak-To.x2 - Array of types weak with x2 multiplier
+ * @property {string[]} Weak-To.x4 - Array of types weak with x4 multiplier
+ */
+
+import { availableTypes } from "./quiz-data.js";
+import { defaultResponseState } from "./quiz-defaults.js";
+
+/**
+ * @function userResponseReducer
+ * @param {module:DamageRelations-Reducers~responseState} state - Current board state.
+ * @param {Object} action - Requested board update.
+ * @param {("MOVE_TYPE"|"RESET"|"SWITCH_MULTIPLIER")} action.command - Operation to run.
+ * @param {Object} [action.payload] - Type and target details for move or multiplier actions.
+ * @returns {module:DamageRelations-Reducers~responseState} Updated board, or the previous state if no action applies.
+ * @description
+ * Reducer function to manage the state of the answer object in the Damage Relations Quiz
+ * 
+ * Supports commands to move types, reset the state, and switch multipliers
+ * 
+ * Commands:
+ * - MOVE_TYPE: Moves a type to a new effectiveness category and multiplier
+ * - RESET: Resets the answer object to its default state
+ * - SWITCH_MULTIPLIER: Switches a type's multiplier within its effectiveness category
+ * 
+ * @example
+ * // Example action to move a type
+ * dispatchAnswerObject({
+ * command: 'MOVE_TYPE',
+ * payload: { typeToMove: 'Fire', effectiveness: 'Weak-To', multiplier: 'x2' }
+ * });
+ * @example
+ * // Example action to reset the answer object
+ * dispatchAnswerObject({
+ * command: 'RESET'
+ * });
+ * @example
+ * // Example action to switch a type's multiplier (Applicable only for 'Resistant-To' and 'Weak-To' categories)
+ * dispatchAnswerObject({
+ * command: 'SWITCH_MULTIPLIER',
+ * payload: {
+ * type: 'Water',
+ * multiplier: 'x2'
+ * }
+ * });
+ */
+export const userResponseReducer = (state, action) => {
+
+    const masterOrder = availableTypes;
+
+    function removeTypeFromObject(object, type) {
+        for (const [effectiveness, multObj] of Object.entries(object)) {
+            for (const [multiplier, array] of Object.entries(multObj)) {
+                if (array.includes(type)) {
+                    object[effectiveness][multiplier] = array.filter(t => t !== type);
+                    break;
+                }
+            }
+        }
+        return object;
+    }
+
+    switch (action.command) {
+        case 'MOVE_TYPE':
+            const { typeToMove, effectiveness, multiplier } = action.payload;
+            const newState = JSON.parse(JSON.stringify(state));
+            // Remove from current location
+            removeTypeFromObject(newState, typeToMove);
+            const base = newState[effectiveness][multiplier];
+            // Add to new location
+            const unSorted = [...base, typeToMove];
+            // Sort according to master order
+            const sorted = [...unSorted].sort((a, b) => {
+                const indexA = masterOrder.indexOf(a);
+                const indexB = masterOrder.indexOf(b);
+                return indexA - indexB;
+            });
+            newState[effectiveness][multiplier] = sorted;
+            return newState;
+        case 'RESET':
+            console.log("Resetting answer object to default state.");
+            return JSON.parse(JSON.stringify(defaultResponseState));
+        case 'SWITCH_MULTIPLIER':
+            const { type: typeToSwitch, multiplier: currentMultiplier } = action.payload;
+            const swapObject = {
+                "x0.5": "x0.25",
+                "x0.25": "x0.5",
+                "x2": "x4",
+                "x4": "x2"
+            };
+            if (Object.keys(swapObject).includes(currentMultiplier)) {
+                const newState = JSON.parse(JSON.stringify(state));;
+                const newMultiplier = swapObject[currentMultiplier];
+                removeTypeFromObject(newState, typeToSwitch);
+                if (currentMultiplier === "x0.5" || currentMultiplier === "x0.25") {
+                    newState["Resistant-To"][newMultiplier].push(typeToSwitch);
+                } else if (currentMultiplier === "x2" || currentMultiplier === "x4") {
+                    newState["Weak-To"][newMultiplier].push(typeToSwitch);
+                }
+                return newState;
+            }
+            return state;
+        default:
+            return state;
+    }
+}</code></pre>
+        </article>
+    </section>
+
+
+
+
+    
+    
+</div>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 4.0.5</a> on Fri Dec 04 2026 18:18:07 GMT-0500 (Eastern Standard Time) using the <a href="https://github.com/clenemt/docdash">docdash</a> theme.
+</footer>
+
+<script>prettyPrint();</script>
+<script src="scripts/polyfill.js"></script>
+<script src="scripts/linenumber.js"></script>
+
+
+
+</body>
+</html>

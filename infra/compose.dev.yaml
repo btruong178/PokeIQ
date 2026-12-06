@@ -1,0 +1,47 @@
+name: pokeiq
+
+services:
+  frontend:
+    build:
+      context: ../apps/web
+      dockerfile: Dockerfile
+    environment:
+      HOST: "0.0.0.0"
+      POKEIQ_USE_POLLING: "true"
+      POKEIQ_API_PROXY: http://backend:80
+    volumes:
+      - ../apps/web:/app
+      - /app/node_modules
+      - ../JSDocs/generated:/app/public/jsdocs:ro
+    ports:
+      - "127.0.0.1:${POKEIQ_FRONTEND_PORT:-3000}:3000"
+    depends_on:
+      - backend
+
+  backend:
+    build:
+      context: ../apps/api
+      dockerfile: Dockerfile
+      target: development
+    environment:
+      PORT: "80"
+      DYNAMODB_MODE: local
+      DYNAMODB_ENDPOINT: http://dynamodb-local:8000
+    volumes:
+      - ../apps/api:/app
+      - /app/node_modules
+    ports:
+      - "127.0.0.1:${POKEIQ_BACKEND_PORT:-8080}:80"
+    depends_on:
+      - dynamodb-local
+
+  dynamodb-local:
+    build:
+      context: ./dynamodb-local
+    command: ["-jar", "DynamoDBLocal.jar", "-sharedDb", "-dbPath", "./data"]
+    working_dir: /home/dynamodblocal
+    volumes:
+      - dynamodb-local-data:/home/dynamodblocal/data
+
+volumes:
+  dynamodb-local-data:
