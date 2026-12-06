@@ -1,0 +1,24 @@
+name: Main source policy
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+permissions: {}
+jobs:
+  source:
+    name: Allowed source for main
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify source repository and branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          head_repo=$(jq -r '.pull_request.head.repo.full_name // ""' "$GITHUB_EVENT_PATH")
+          head_ref=$(jq -r '.pull_request.head.ref // ""' "$GITHUB_EVENT_PATH")
+          if [[ "$head_repo" == "$GITHUB_REPOSITORY" ]]; then
+            case "$head_ref" in
+              develop|release/?*|hotfix/?*) exit 0 ;;
+            esac
+          fi
+          echo 'PRs into main must come from develop, release/*, or hotfix/* in this repository.'
+          exit 1
