@@ -7,12 +7,12 @@
   "scripts": {
     "jsdocs": "node JSDocs/build.cjs",
     "storybook": "npm --prefix apps/web run storybook --",
-    "docker:dev": "node scripts/docker-dev.mjs",
-    "docker:down": "docker compose -f infra/compose.dev.yaml down",
-    "docker:reset": "docker compose -f infra/compose.dev.yaml down --rmi all --volumes --remove-orphans && printf '%s\\n' 'PokeIQ dev reset complete. Dev containers, service images, networks, and volumes were removed.' 'Bind-mounted source files and shared Docker build cache were left untouched.' 'Rebuild and seed: npm run docker:dev -- --build'",
+    "docker:dev": "docker compose --project-name pokeiq-dev -f infra/compose.dev.yaml up -d",
+    "docker:down": "docker compose --project-name pokeiq-dev -f infra/compose.dev.yaml down",
+    "docker:reset": "docker compose --project-name pokeiq-dev -f infra/compose.dev.yaml down --rmi local --volumes --remove-orphans",
     "storybook:build": "npm --prefix apps/web run storybook:build --",
-    "docker:logs": "docker compose -f infra/compose.dev.yaml logs --tail=100",
-    "docker:seed": "docker compose -f infra/compose.dev.yaml exec -T backend npm run dynamodb:seed:local"
+    "docker:logs": "docker compose --project-name pokeiq-dev -f infra/compose.dev.yaml logs --tail=100",
+    "docker:seed": "docker compose --project-name pokeiq-dev -f infra/compose.dev.yaml exec -T --interactive=false backend npm run dynamodb:init:local && docker compose --project-name pokeiq-dev -f infra/compose.dev.yaml exec -T --interactive=false backend npm run dynamodb:seed:local"
   },
   "keywords": [],
   "author": "",
