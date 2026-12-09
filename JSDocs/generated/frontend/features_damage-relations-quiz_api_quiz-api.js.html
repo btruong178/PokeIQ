@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <meta charset="utf-8">
+    <title>features/damage-relations-quiz/api/quiz-api.js - Documentation</title>
+    
+    
+    <script src="scripts/prettify/prettify.js"></script>
+    <script src="scripts/prettify/lang-css.js"></script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc.css">
+    <script src="scripts/nav.js" defer></script>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<input type="checkbox" id="nav-trigger" class="nav-trigger" />
+<label for="nav-trigger" class="navicon-button x">
+  <div class="navicon"></div>
+</label>
+
+<label for="nav-trigger" class="overlay"></label>
+
+<nav >
+    
+    
+    <h2><a href="index.html">Home</a></h2><h3>Modules</h3><ul><li><a href="module-App.html">App</a><ul class='methods'><li data-type='method'><a href="module-App.html#.App">App</a></li></ul></li><li><a href="module-Backend-Utils.html">Backend-Utils</a><ul class='methods'><li data-type='method'><a href="module-Backend-Utils.html#.CheckBackend">CheckBackend</a></li><li data-type='method'><a href="module-Backend-Utils.html#.ErrorModal">ErrorModal</a></li><li data-type='method'><a href="module-Backend-Utils.html#.ServiceDown">ServiceDown</a></li><li data-type='method'><a href="module-Backend-Utils.html#.useIsMobile">useIsMobile</a></li><li data-type='method'><a href="module-Backend-Utils.html#~defaultHealthCheck">defaultHealthCheck</a></li></ul></li><li><a href="module-DamageRelations-Logic.html">DamageRelations-Logic</a><ul class='methods'><li data-type='method'><a href="module-DamageRelations-Logic.html#.fetchPokemon">fetchPokemon</a></li><li data-type='method'><a href="module-DamageRelations-Logic.html#.fetchType">fetchType</a></li></ul></li><li><a href="module-DamageRelations-Quiz.html">DamageRelations-Quiz</a><ul class='methods'><li data-type='method'><a href="module-DamageRelations-Quiz.html#.DamageRelationsForm">DamageRelationsForm</a></li><li data-type='method'><a href="module-DamageRelations-Quiz.html#.DamageRelationsHeader">DamageRelationsHeader</a></li><li data-type='method'><a href="module-DamageRelations-Quiz.html#.DamageRelationsQuiz">DamageRelationsQuiz</a></li></ul></li><li><a href="module-DamageRelations-ReactDND.html">DamageRelations-ReactDND</a><ul class='methods'><li data-type='method'><a href="module-DamageRelations-ReactDND.html#.CustomDragLayer">CustomDragLayer</a></li><li data-type='method'><a href="module-DamageRelations-ReactDND.html#.DraggableType">DraggableType</a></li><li data-type='method'><a href="module-DamageRelations-ReactDND.html#.DropZone">DropZone</a></li><li data-type='method'><a href="module-DamageRelations-ReactDND.html#.TypeEffectivenessZones">TypeEffectivenessZones</a></li><li data-type='method'><a href="module-DamageRelations-ReactDND.html#.UnSelectedButtons">UnSelectedButtons</a></li><li data-type='method'><a href="module-DamageRelations-ReactDND.html#.UnSelectedModal">UnSelectedModal</a></li></ul></li><li><a href="module-DamageRelations-Reducers.html">DamageRelations-Reducers</a><ul class='methods'><li data-type='method'><a href="module-DamageRelations-Reducers.html#~userResponseReducer">userResponseReducer</a></li></ul></li><li><a href="module-FrontendEntry.html">FrontendEntry</a></li><li><a href="module-Pages.html">Pages</a><ul class='methods'><li data-type='method'><a href="module-Pages.html#.About">About</a></li><li data-type='method'><a href="module-Pages.html#.Footer">Footer</a></li><li data-type='method'><a href="module-Pages.html#.Header">Header</a></li><li data-type='method'><a href="module-Pages.html#.Homepage">Homepage</a></li></ul></li><li><a href="module-QuizInstructions.html">QuizInstructions</a><ul class='methods'><li data-type='method'><a href="module-QuizInstructions.html#~HowToPlayModal">HowToPlayModal</a></li></ul></li><li><a href="module-QuizModes.html">QuizModes</a><ul class='methods'><li data-type='method'><a href="module-QuizModes.html#.loadQuizRound">loadQuizRound</a></li></ul></li><li><a href="module-QuizPopovers.html">QuizPopovers</a><ul class='methods'><li data-type='method'><a href="module-QuizPopovers.html#.ClickPopover">ClickPopover</a></li><li data-type='method'><a href="module-QuizPopovers.html#.HoverPopover">HoverPopover</a></li></ul></li><li><a href="module-WebVitals.html">WebVitals</a><ul class='methods'><li data-type='method'><a href="module-WebVitals.html#~reportWebVitals">reportWebVitals</a></li></ul></li><li><a href="module-storybook_Damage-Relations-Quiz_Components_Form.html">storybook/Damage-Relations-Quiz/Components/Form</a></li><li><a href="module-storybook_Damage-Relations-Quiz_Components_Header.html">storybook/Damage-Relations-Quiz/Components/Header</a></li><li><a href="module-storybook_Damage-Relations-Quiz_React-dnd_Draggable-Types.html">storybook/Damage-Relations-Quiz/React-dnd/Draggable-Types</a></li><li><a href="module-storybook_Damage-Relations-Quiz_React-dnd_Dropzone.html">storybook/Damage-Relations-Quiz/React-dnd/Dropzone</a></li><li><a href="module-storybook_Pages_about.html">storybook/Pages/about</a></li><li><a href="module-storybook_Pages_footer.html">storybook/Pages/footer</a></li><li><a href="module-storybook_Pages_header.html">storybook/Pages/header</a></li><li><a href="module-storybook_Pages_homepage.html">storybook/Pages/homepage</a></li><li><a href="module-storybook_utilities_Check-Backend.html">storybook/utilities/Check-Backend</a></li><li><a href="module-storybook_utilities_Error-Modal.html">storybook/utilities/Error-Modal</a></li><li><a href="module-storybook_utilities_Service-Down.html">storybook/utilities/Service-Down</a></li></ul><h3>Global</h3><ul><li><a href="global.html#availableTypes">availableTypes</a></li><li><a href="global.html#getPreviewPositionStyle">getPreviewPositionStyle</a></li><li><a href="global.html#getRandomDualType">getRandomDualType</a></li><li><a href="global.html#getRandomSingleType">getRandomSingleType</a></li></ul>
+    
+</nav>
+
+<div id="main">
+    
+    <h1 class="page-title">features/damage-relations-quiz/api/quiz-api.js</h1>
+    
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>/**
+ * @file Reads Pokémon records and type matchups from the quiz API.
+ * @module DamageRelations-Logic
+ */
+import axios from 'axios';
+
+/**
+ * @typedef {Object} TypeItem - The item returned from the API
+ * @property {module:DamageRelations-Logic~DamageRelations} damage_relations - The damage relations data
+ * @property {string} name - The name of the type
+ * @property {number} id - The ID of the type
+ */
+/**
+ * @typedef {Object} SingleTypeItem - The item for single types
+ * @property {module:DamageRelations-Logic~TypeItem|null} type1 - Type data, or null if the backend has no matching record.
+ */
+/**
+ * @typedef {Object} DualTypeItem - The item for dual types
+ * @property {module:DamageRelations-Logic~TypeItem|null} type1 - First type's data, or null if not found.
+ * @property {module:DamageRelations-Logic~TypeItem|null} type2 - Second type's data, or null if not found.
+ */
+/**
+ * @typedef {Object} DamageRelations - The damage relations for a Pokémon type
+ * @property {module:DamageRelations-Logic~TypeReference[]} double_damage_from - Types that deal double damage to this type
+ * @property {module:DamageRelations-Logic~TypeReference[]} double_damage_to - Types that this type deals double damage to
+ * @property {module:DamageRelations-Logic~TypeReference[]} half_damage_from - Types that deal half damage to this type
+ * @property {module:DamageRelations-Logic~TypeReference[]} half_damage_to - Types that this type deals half damage to
+ * @property {module:DamageRelations-Logic~TypeReference[]} no_damage_from - Types that deal no damage to this type
+ * @property {module:DamageRelations-Logic~TypeReference[]} no_damage_to - Types that this type deals no damage to
+ */
+/**
+ * @typedef {Object} TypeReference - Name and URL reference for a Pokémon type in each damage relation category
+ * @property {string} name - The name of the type
+ * @property {string} url - The URL for more information about the type
+ */
+/**
+ * A Pokémon as used by the quiz UI.
+ * @typedef {Object} Pokemon - The Pokémon object
+ * @property {number} id - The Pokémon's ID
+ * @property {string} name - The Pokémon's name
+ * @property {string[]} type - The Pokémon's type(s)
+ * @property {module:DamageRelations-Logic~SingleTypeItem|module:DamageRelations-Logic~DualTypeItem} dmg_data - Damage data keyed by type order.
+ */
+
+/**
+ * Initial Pokémon state before the quiz loads a random Pokémon.
+ * @typedef {Object} EmptyPokemon
+ * @property {null} id - No selected Pokémon ID.
+ * @property {string} name - Empty display name.
+ * @property {string[]} type - Empty list of types.
+ * @property {Object} dmg_data - Empty damage data.
+ */
+
+/** @typedef {module:DamageRelations-Logic~Pokemon|module:DamageRelations-Logic~EmptyPokemon} QuizPokemon */
+
+/** @returns {Promise&lt;module:DamageRelations-Logic~TypeItem|null>} The type record for the given name. */
+export async function fetchType(name) {
+    const { data } = await axios.get(`/dynamoDB-api/damage-relations/${name}`);
+    return data.item;
+}
+
+/** @returns {Promise&lt;{id: number, name: string, type: string}|null>} A random Pokémon record. */
+export async function fetchPokemon() {
+    const { data } = await axios.get('/dynamoDB-api/random-pokemon');
+    return data.item;
+}
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+    
+    
+</div>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 4.0.5</a> on Wed Dec 09 2026 03:25:02 GMT+0000 (Coordinated Universal Time) using the <a href="https://github.com/clenemt/docdash">docdash</a> theme.
+</footer>
+
+<script>prettyPrint();</script>
+<script src="scripts/polyfill.js"></script>
+<script src="scripts/linenumber.js"></script>
+
+
+
+</body>
+</html>
