@@ -3,7 +3,7 @@
  */
 
 import { useEffect } from "react";
-import { availableTypes } from "../logic/quiz-data.js";
+import { availableTypes } from "../model/pokemon-types.js";
 import "./QuizForm.css";
 import { Container, Row, Col, Button, Form } from "react-bootstrap";
 

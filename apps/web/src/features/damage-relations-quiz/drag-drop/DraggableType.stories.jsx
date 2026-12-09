@@ -3,10 +3,10 @@
  * @module storybook/Damage-Relations-Quiz/React-dnd/Draggable-Types
  */
 import DraggableType from "./DraggableType.jsx";
-import { defaultPokemon } from "../logic/quiz-defaults.js";
+import { defaultPokemon } from "../model/quiz-defaults.js";
 import { HTML5Backend } from 'react-dnd-html5-backend';
 import { DndProvider } from 'react-dnd';
-import { availableTypes } from "../logic/quiz-data.js";
+import { availableTypes } from "../model/pokemon-types.js";
 import { useArgs } from "storybook/preview-api";
 
 

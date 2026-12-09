@@ -6,11 +6,10 @@
 import DamageRelationsHeader from "./QuizHeader.jsx";
 import { DndProvider } from 'react-dnd';
 import { HTML5Backend } from 'react-dnd-html5-backend';
-import { defaultResponseState } from "../logic/quiz-defaults.js";
+import { defaultResponseState } from "../model/quiz-defaults.js";
 import { action } from "storybook/actions";
-import { availableTypes } from "../logic/quiz-data.js";
 import { useArgs } from "storybook/preview-api";
-import { getRandomSingleType, getRandomDualType } from "../logic/quiz-data.js";
+import { availableTypes, getRandomSingleType, getRandomDualType } from "../model/pokemon-types.js";
 
 const pokemonList = {
     Pikachu: { id: 25, name: "Pikachu", type: ["Electric"], dmg_data: {} },
@@ -71,7 +70,7 @@ export default {
             control: false,
             table: { disable: true },
         },
-        setQuiz: {
+        onReselect: {
             control: false,
             table: { disable: true },
         },
@@ -91,7 +90,7 @@ export default {
         random: false,
         TypeMode: 'Single',
         pokemon: pokemonList.Pikachu,
-        setQuiz: () => { },
+        onReselect: () => { },
         AnswerObject: defaultResponseState,
         dispatchAnswerObject: () => action('Re-select')({
             Action: 'Form Component is rendered so user can change their selections',

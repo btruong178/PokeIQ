@@ -4,18 +4,10 @@
  * @module DamageRelations-Quiz
  */
 
-import { useReducer, useState } from "react";
-// Logic and handlers
-import { capitalizeFirstLetter } from "../logic/quiz-data.js";
-import {
-    logHandleGetSingleType,
-    logHandleGetDualType,
-    getSingleTypeDataRandom,
-    getDualTypeDataRandom,
-    getRandomPokemonData
-} from "../logic/quiz-handlers.js";
-import { defaultPokemon, defaultResponseState } from "../logic/quiz-defaults.js";
-import { userResponseReducer } from "../logic/quiz-response-reducer.js";
+import { useReducer, useRef, useState } from "react";
+import { loadQuizRound } from "../model/quiz-modes.js";
+import { defaultPokemon, defaultResponseState } from "../model/quiz-defaults.js";
+import { userResponseReducer } from "../model/quiz-response-reducer.js";
 // Components
 import DamageRelationsForm from "./QuizForm.jsx";
 import DamageRelationsHeader from "./QuizHeader.jsx";
@@ -38,69 +30,38 @@ function DamageRelationsQuiz() {
     const [selectedSingleType, setSelectedSingleType] = useState("");
     const [selectedDualType1, setSelectedDualType1] = useState("");
     const [selectedDualType2, setSelectedDualType2] = useState("");
-    const [pokemon, setPokemon] = useState(defaultPokemon);
     const [random, setRandom] = useState(true);
     const [TypeMode, setTypeMode] = useState("Single");
-    // State for managing modal messages and visibility
-    const [modalMessage, setModalMessage] = useState("");
-    const [showModal, setShowModal] = useState(false);
-    const [quiz, setQuiz] = useState(false);
-    // Reducer for managing the answer object state
+    const [modalMessage, setModalMessage] = useState(null);
+    const [round, setRound] = useState(null);
+    const requestId = useRef(0);
     const [AnswerObject, dispatchAnswerObject] = useReducer(userResponseReducer, defaultResponseState);
-    // Reducer for managing incorrect answers
-    const [incorrectAnswers, dispatchIncorrectAnswers] = useReducer(userResponseReducer, defaultResponseState);
-
-
 
     const handleTypeChange = e => setSelectedSingleType(e.target.value);
     const handleTypeChange1 = e => setSelectedDualType1(e.target.value);
     const handleTypeChange2 = e => setSelectedDualType2(e.target.value);
-    const showErrorModal = (msg) => {
-        setModalMessage(msg);
-        setShowModal(true);
-    };
-    const closeModal = () => {
-        setShowModal(false);
-        setModalMessage("");
+    const reselect = () => {
+        requestId.current += 1;
+        setRound(null);
     };
     const formHandleSubmit = async () => {
-        const actions = {
-            Single: random
-                ? async () => {
-                    const data = await getSingleTypeDataRandom();
-                    setSelectedSingleType(capitalizeFirstLetter(data.type1.name));
-                }
-                : async () => {
-                    await logHandleGetSingleType(selectedSingleType);
-                },
-
-            Dual: random
-                ? async () => {
-                    const data = await getDualTypeDataRandom();
-                    setSelectedDualType1(capitalizeFirstLetter(data.type1.name));
-                    setSelectedDualType2(capitalizeFirstLetter(data.type2.name));
-                }
-                : async () => {
-                    await logHandleGetDualType(selectedDualType1, selectedDualType2);
-                },
-
-            Pokemon: async () => {
-                if (!random) throw new Error("Random Pokémon only when ‘Random’ is selected.");
-                const data = await getRandomPokemonData();
-                setPokemon(data);
-            }
-        };
+        const id = ++requestId.current;
         try {
-            await actions[TypeMode]();
-            setQuiz(true);
+            const result = await loadQuizRound(TypeMode, {
+                random, selectedSingleType, selectedDualType1, selectedDualType2,
+            });
+            if (id === requestId.current) {
+                setModalMessage(null);
+                setRound({ ...result, mode: TypeMode, random });
+            }
         } catch (error) {
-            showErrorModal(error.message);
+            if (id === requestId.current) setModalMessage(error.message);
         }
     };
 
     return (
         <div className="damage-relations-container">
-            {!quiz ? (
+            {!round ? (
                 <DamageRelationsForm
                     random={random}
                     TypeMode={TypeMode}
@@ -117,13 +78,13 @@ function DamageRelationsQuiz() {
             ) : (
                 <>
                     <DamageRelationsHeader
-                        selectedSingleType={selectedSingleType}
-                        selectedDualType1={selectedDualType1}
-                        selectedDualType2={selectedDualType2}
-                        random={random}
-                        TypeMode={TypeMode}
-                        pokemon={pokemon}
-                        setQuiz={setQuiz}
+                        selectedSingleType={round.types[0]}
+                        selectedDualType1={round.types[0]}
+                        selectedDualType2={round.types[1]}
+                        random={round.random}
+                        TypeMode={round.mode}
+                        pokemon={round.pokemon ?? defaultPokemon}
+                        onReselect={reselect}
                         formHandleSubmit={formHandleSubmit}
                         AnswerObject={AnswerObject}
                         dispatchAnswerObject={dispatchAnswerObject}
@@ -132,15 +93,15 @@ function DamageRelationsQuiz() {
                         <TypeEffectivenessZones
                             AnswerObject={AnswerObject}
                             dispatchAnswerObject={dispatchAnswerObject}
-                            pokemon={pokemon}
-                            TypeMode={TypeMode}
+                            pokemon={round.pokemon ?? defaultPokemon}
+                            TypeMode={round.mode}
                         />
                     </div>
                 </>
             )}
 
-            {showModal && (
-                <ErrorModal message={modalMessage} onClose={closeModal} />
+            {modalMessage !== null && (
+                <ErrorModal message={modalMessage} onClose={() => setModalMessage(null)} />
             )}
         </div>
     );

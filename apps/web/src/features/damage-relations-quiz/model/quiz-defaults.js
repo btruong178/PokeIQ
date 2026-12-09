@@ -1,7 +1,7 @@
 /**
  * @file Default values used in the Damage Relations Quiz
  */
-import { availableTypes } from "./quiz-data.js";
+import { availableTypes } from "./pokemon-types.js";
 
 /**
  * Initial board state with all types unassigned.

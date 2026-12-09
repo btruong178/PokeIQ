@@ -7,7 +7,7 @@ import { useEffect } from "react";
 import { HTML5Backend } from 'react-dnd-html5-backend';
 import { DndProvider } from 'react-dnd';
 import { useArgs } from "storybook/preview-api";
-import { defaultResponseState, defaultPokemon } from "../logic/quiz-defaults.js";
+import { defaultResponseState, defaultPokemon } from "../model/quiz-defaults.js";
 
 
 export default {

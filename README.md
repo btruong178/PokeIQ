@@ -41,6 +41,8 @@ If a port is busy, try `POKEIQ_FRONTEND_PORT=3001 POKEIQ_BACKEND_PORT=8081 npm r
 - `infra`: Docker Compose, the DynamoDB Local image, and [deployment planning](infra/DEPLOYMENT.md).
 - `JSDocs`: Documentation configuration and generated frontend and backend references.
 
+Within `apps/web/src/features/damage-relations-quiz/`, `components/` renders the form and board, `drag-drop/` handles drag interactions, and `api/` reads Pokémon and type records. The `model/` directory owns quiz modes, type selection, and the answer-board reducer. To change how a round starts, begin with `model/quiz-modes.js`.
+
 ## Developer docs
 
 - **Storybook:** Run `npm --prefix apps/web ci`, then `npm run storybook`. Open [http://localhost:6006](http://localhost:6006).

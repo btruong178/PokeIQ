@@ -23,7 +23,7 @@ import { useState } from 'react';
  * @param {boolean} props.random - Indicates if the quiz is in random mode.
  * @param {string} props.TypeMode - The current type mode ("Single", "Dual", or "Pokemon")
  * @param {module:DamageRelations-Logic~QuizPokemon} props.pokemon - Current Pokémon or pre-selection placeholder.
- * @param {function(boolean): void} props.setQuiz - Switches between quiz setup and the board.
+ * @param {function(): void} props.onReselect - Returns to quiz setup.
  * @param {function(): Promise<void>} props.formHandleSubmit - Loads another round using the current quiz settings.
  * @param {module:DamageRelations-Reducers~responseState} props.AnswerObject - Current answer board.
  * @param {function(Object): void} props.dispatchAnswerObject - Sends an update to the answer reducer.
@@ -36,7 +36,7 @@ const DamageRelationsHeader = ({
     random,
     TypeMode,
     pokemon,
-    setQuiz,
+    onReselect,
     formHandleSubmit,
     AnswerObject,
     dispatchAnswerObject
@@ -86,7 +86,7 @@ const DamageRelationsHeader = ({
                                 <Button
                                     variant="none"
                                     className="reselect-button"
-                                    onClick={() => { dispatchAnswerObject({ command: "RESET" }); setQuiz(false); }}
+                                    onClick={() => { dispatchAnswerObject({ command: "RESET" }); onReselect(); }}
                                 >
                                     Re-select
                                 </Button>

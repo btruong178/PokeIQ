@@ -20,7 +20,7 @@
  * @property {string[]} Weak-To.x4 - Array of types weak with x4 multiplier
  */
 
-import { availableTypes } from "./quiz-data.js";
+import { availableTypes } from "./pokemon-types.js";
 import { defaultResponseState } from "./quiz-defaults.js";
 
 /**
