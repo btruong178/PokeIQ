@@ -6,6 +6,9 @@
   "main": "index.js",
   "scripts": {
     "jsdocs": "node JSDocs/build.cjs",
+    "jsdocs:open": "node JSDocs/open.cjs",
+    "jsdocs:open:frontend": "node JSDocs/open.cjs frontend",
+    "jsdocs:open:backend": "node JSDocs/open.cjs backend",
     "storybook": "npm --prefix apps/web run storybook --",
     "docker:dev": "docker compose --project-name pokeiq-dev -f infra/compose.dev.yaml up -d",
     "docker:down": "docker compose --project-name pokeiq-dev -f infra/compose.dev.yaml down",

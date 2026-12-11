@@ -148,3 +148,6 @@ storybook-static
 # DS_Store file
 .DS_Store
 **/.DS_Store
+
+# Generated JSDoc sites (rebuild with npm run jsdocs)
+/JSDocs/generated/
