@@ -1,0 +1,142 @@
+/* Bootstrap renders dialogs outside the quiz tree. Scope the palette to the portal. */
+.quiz-dialog { --accent: #72eac0; }
+
+.quiz-dialog {
+    --line: #ffffff30;
+    --panel: #171b25;
+    --bs-modal-width: 34rem;
+    --bs-modal-bg: #262b39;
+    --bs-modal-color: #eef2fc;
+    --bs-modal-border-radius: 1.15rem;
+    --bs-modal-header-border-color: var(--line);
+    --bs-modal-footer-border-color: var(--line);
+}
+
+.quiz-guide { --accent: #8cdeff; }
+.quiz-bulk { --accent: #ccafff; }
+.quiz-hint { --accent: #ffda85; }
+.quiz-warning { --accent: #ff999c; }
+
+/* Match the dark header buttons while retaining each dialog's hue. */
+.quiz-review-actions .btn-primary { --button-hue: 158; }
+.quiz-review-actions .btn-secondary { --button-hue: 266; }
+.quiz-review-actions .btn-hint { --button-hue: 42; }
+.quiz-review-actions .btn-give-up { --button-hue: 0; }
+.quiz-info .how-to-play-button { --button-hue: 198; }
+
+.quiz-review-actions .btn,
+.quiz-info .btn.how-to-play-button {
+    --bs-btn-bg: hsl(var(--button-hue) 68% 21%);
+    --bs-btn-border-color: hsl(var(--button-hue) 68% 45%);
+    --bs-btn-hover-bg: hsl(var(--button-hue) 68% 15%);
+    --bs-btn-hover-border-color: hsl(var(--button-hue) 68% 32%);
+    --bs-btn-active-bg: var(--bs-btn-hover-bg);
+    --bs-btn-active-border-color: var(--bs-btn-hover-border-color);
+    --bs-btn-color: #fff;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-active-color: #fff;
+    border-width: 1.5px;
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.5);
+    text-shadow: 0 0 5px #000;
+}
+
+.quiz-dialog .modal-content {
+    background: #262b39;
+    color: #eef2fc;
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--accent);
+    box-shadow: 0 1.25rem 4rem #0007;
+}
+
+.quiz-dialog .modal-header,
+.quiz-dialog .modal-footer {
+    background: var(--panel);
+    border-color: var(--line);
+}
+
+.quiz-dialog .modal-title {
+    color: var(--accent);
+    font-size: 1.35rem;
+    font-weight: 750;
+}
+
+.quiz-dialog .btn-close {
+    filter: brightness(0) invert(1);
+    opacity: .9;
+}
+
+.quiz-dialog .modal-footer .btn {
+    padding: .6rem 1rem;
+    border-radius: 2rem;
+    font-weight: 700;
+}
+
+.quiz-dialog .btn-primary {
+    color: #151925;
+    background: var(--accent);
+    border-color: transparent;
+}
+
+.quiz-dialog .btn-primary:hover { filter: brightness(1.1); }
+.quiz-dialog .btn-secondary { border: 1px solid #adb6ca; background: transparent; color: white; }
+.quiz-dialog .btn-secondary:hover { background: #394050; }
+.quiz-dialog :focus-visible { outline: 3px solid white; outline-offset: 2px; }
+.quiz-dialog a { color: var(--accent); }
+
+.quiz-dialog .quiz-note {
+    background: var(--panel);
+    border-inline-start: .25rem solid var(--accent);
+    border-radius: .65rem;
+    padding: .85rem 1rem;
+}
+
+.quiz-note strong, .quiz-details dt, .quiz-field .form-label { color: var(--accent); }
+.quiz-details { margin: 0; }
+
+.quiz-details > div, .quiz-field {
+    display: grid;
+    grid-template-columns: 35% minmax(0, 1fr);
+    padding: .85rem 0;
+    border-top: 1px solid var(--line);
+}
+
+.quiz-field { align-items: center; }
+.quiz-field:first-child { border-top: none; padding-top: 0; }
+.quiz-field .form-label { margin: 0; font-weight: 700; }
+.quiz-details dt, .quiz-field .form-label { padding-right: .75rem; }
+.quiz-details dd { margin: 0; padding-left: 1rem; border-left: 1px solid var(--line); }
+.quiz-details dd strong { color: #ffda85; }
+
+.quiz-hints {
+    width: 100%;
+    margin-bottom: 1rem;
+    text-align: center;
+    font-size: .9rem;
+}
+
+.quiz-hints th, .quiz-hints td { padding: .65rem .25rem; border-bottom: 1px solid var(--line); }
+.quiz-hints th:first-child { text-align: left; width: 30%; }
+.quiz-hints th + *, .quiz-hints td + td { border-left: 1px solid var(--line); }
+.quiz-hints thead { background: var(--panel); line-height: 1.25; }
+.quiz-hints span {
+    display: inline-block;
+    min-width: 2.1em;
+    padding: .22em;
+    border-radius: 2em;
+    background: var(--panel);
+    font-weight: 700;
+    color: #72eac0;
+}
+
+.quiz-hints td:first-of-type span { color: #8cdeff; }
+.quiz-hints .hint-error { color: #ff999c; }
+.quiz-hints .hint-factor { color: #ffda85; }
+
+@media (max-width: 460px) {
+    .quiz-dialog .modal-body { padding: .85rem; }
+    .quiz-details > div, .quiz-field { grid-template-columns: 1fr; gap: .3rem; }
+    .quiz-details dd { padding-left: .65rem; }
+    .quiz-hints { font-size: .8rem; overflow-wrap: anywhere; }
+    .quiz-hints th, .quiz-hints td { padding: .6rem .15rem; }
+    .quiz-dialog .modal-footer .btn { flex: 1 1 auto; padding-inline: .6rem; }
+}

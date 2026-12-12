@@ -26,6 +26,6 @@ Open [localhost:3000](http://localhost:3000). Run `npm test` to check the quiz a
 
 ## Development references
 
-- Run `npm run storybook` to browse components at [localhost:6006](http://localhost:6006), or `npm run storybook:build` for the static component reference.
-- Run `npm ci` then `npm run jsdocs:run` to generate and view the JSDocs in your default browser.
+- Run `npm run storybook` to browse components at [localhost:6006](http://localhost:6006), or `npm run storybook:build` for the static component reference. See the [Storybook guide](docs/Storybook-home.md).
+- Run `npm ci` then `npm run jsdocs:run` to generate and view the JSDocs in your default browser. See the [JSDoc guide](docs/JSDocs-home.md).
 

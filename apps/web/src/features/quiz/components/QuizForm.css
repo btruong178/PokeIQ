@@ -1,0 +1,150 @@
+.form-container.background {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: safe center;
+    gap: clamp(1rem, 2.5vh, 1.75rem);
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 1.5rem 1rem;
+    color: white;
+    background: linear-gradient(#080c18aa, #080c18d9),
+        url('../../../assets/images/pokeEvee.png') center top / cover no-repeat, #101521;
+}
+
+.form-header {
+    text-align: center;
+    text-wrap: balance;
+    text-shadow: 0 2px 6px #000;
+}
+
+.form-header h1 {
+    font-size: clamp(2.8rem, 8vw, 4.75rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -.045em;
+    color: #ffda85;
+    text-shadow: 0 3px 0 #774309, 0 0 24px #ffbb393d;
+}
+
+.form-header h1 span {
+    font-size: .4em;
+    vertical-align: middle;
+}
+
+.form-header p {
+    margin: 0 0 .25rem;
+    font-size: clamp(1.1rem, 3vw, 1.4rem);
+    font-weight: 700;
+}
+
+.form-header em { color: #e1e8fa; }
+
+.welcome-guide, .toggles-options {
+    width: min(100%, 34rem);
+}
+
+.welcome-guide {
+    background: linear-gradient(130deg, #222f49ef, #111624ec);
+    border: 1px solid #52617d;
+    border-radius: 1.4rem;
+    box-shadow: 0 10px 28px #0004;
+    padding: 0 clamp(.9rem, 4vw, 1.5rem);
+}
+
+.welcome-guide p {
+    position: relative;
+    margin: 0;
+    padding: .85rem 0 .85rem 2.55rem;
+    color: #edf1ff;
+    line-height: 1.4;
+}
+
+.welcome-guide p + p { border-top: 1px solid #ffffff30; }
+.welcome-guide span { position: absolute; left: 0; font-size: 1.4rem; }
+.welcome-guide strong { display: block; color: #8cdeff; margin-bottom: .15rem; }
+.welcome-guide p:nth-child(2) strong { color: #72eac0; }
+.welcome-guide p:last-child { color: #ffda85; font-weight: 700; line-height: 1.9rem; }
+
+.toggles-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .9rem 1rem;
+    text-align: center;
+}
+
+.toggles-options .form-label {
+    margin-bottom: .3rem;
+    font-weight: 700;
+    text-shadow: 0 1px 5px #000;
+}
+
+.random-toggle .form-switch {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+}
+
+.random-toggle .form-check-input {
+    margin: 0;
+    width: 3.6rem;
+    height: 1.9rem;
+    border: 2px solid #a4badc;
+    background-color: #20283b;
+    background-image: radial-gradient(circle, white 48%, transparent 52%);
+    background-size: 1.7rem 100%;
+    cursor: pointer;
+}
+
+.random-toggle .form-check-input:checked {
+    background-color: #126047;
+    border-color: #72eac0;
+    background-position: right center;
+}
+
+.single-type-select, .dual-type-select {
+    grid-column: 1 / -1;
+    display: grid;
+    padding: 0;
+    gap: 1rem;
+}
+
+.dual-type-select { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.form-container .toggles-options .quiz-select { min-width: 0; }
+
+.form-container .submit-button-container {
+    width: min(100%, 18rem);
+    padding: .7rem 1rem;
+    border: 2px solid #47dc98;
+    border-radius: 2rem;
+    background: #105438;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 750;
+    box-shadow: 0 4px 0 #062f21;
+}
+
+.form-container .submit-button-container:hover { background: #166b49; }
+.form-container :focus-visible { outline: 3px solid white; outline-offset: 3px; }
+
+@media (max-width: 480px) {
+    .dual-type-select { grid-template-columns: 1fr; }
+    .toggles-options { gap: .75rem .5rem; }
+    .form-container.background { padding-inline: .75rem; }
+    .welcome-guide p { font-size: .94rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .form-container > * { animation: welcome-in .32s ease-out; }
+    .form-container .submit-button-container { transition: transform .15s, background-color .15s; }
+    .form-container .submit-button-container:hover { transform: translateY(-2px); }
+    .form-container .submit-button-container:active { transform: translateY(2px); }
+}
+
+@keyframes welcome-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}

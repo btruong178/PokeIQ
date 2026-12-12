@@ -9,7 +9,7 @@ const { join, resolve } = require('node:path');
 const root = resolve(__dirname, '..');
 // Final, published location of the docs.
 const output = join(__dirname, 'generated');
-// Each area has its own jsdoc.<area>.json config and <area>-docs-home.md homepage.
+// The frontend reference uses the same guide developers read in docs/.
 const areas = ['frontend'];
 // Temporary staging folder (inside JSDocs/ so renames stay on the same filesystem).
 // Docs are built here first so a failed build never touches `generated/`.
@@ -25,7 +25,7 @@ try {
         execFileSync(process.execPath, [
             require.resolve('jsdoc/jsdoc.js'),
             '--configure', join(__dirname, `jsdoc.${area}.json`),
-            '--readme', join(__dirname, `${area}-docs-home.md`),
+            '--readme', join(root, 'docs', 'JSDocs-home.md'),
             '--destination', join(stage, area),
         ], { cwd: root, stdio: 'inherit' });
         // JSDoc can exit successfully yet produce nothing; treat a missing homepage as failure.

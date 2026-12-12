@@ -8,8 +8,8 @@ import { DndProvider } from 'react-dnd';
 import { MultiBackend } from 'react-dnd-multi-backend';
 import { HTML5toTouch } from 'rdndmb-html5-to-touch';
 // Component
-import DamageRelationsQuiz from '../features/damage-relations-quiz/components/DamageRelationsQuiz.jsx';
-import CustomDragLayer from '../features/damage-relations-quiz/drag-drop/CustomDragLayer.jsx';
+import Quiz from '../features/quiz/components/Quiz.jsx';
+import CustomDragLayer from '../features/quiz/drag-drop/CustomDragLayer.jsx';
 // CSS
 import 'app/App.css';
 // Bootswatch
@@ -26,7 +26,7 @@ function App() {
     <div className="App">
       <DndProvider backend={MultiBackend} options={HTML5toTouch}>
         <main>
-          <DamageRelationsQuiz />
+          <Quiz />
           <CustomDragLayer />
         </main>
       </DndProvider>
