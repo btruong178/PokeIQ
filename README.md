@@ -1,319 +1,47 @@
 # PokeIQ
 
-> A web application that tests Pokémon players' knowledge through interactive quizzes, helping trainers memorize Type Advantages and other key battle mechanics.
+PokeIQ is a web app for practicing Pokémon type matchups. In the Damage Relations Quiz, drag types into the right effectiveness groups for a single type, a dual type, or a randomly selected Pokémon.
 
-![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-Express-339933?logo=node.js&logoColor=white)
-![DynamoDB](https://img.shields.io/badge/AWS-DynamoDB-4053D6?logo=amazon-dynamodb&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
+The app uses React, Express, and [PokeAPI](https://pokeapi.co/). Local development runs in Docker with DynamoDB Local. You don't need an AWS account, AWS credentials, or an environment file.
 
----
+## Run locally
 
-## Table of Contents
-
-- [Overview](#overview)
-- [Features](#features)
-- [Tech Stack](#tech-stack)
-- [Prerequisites](#prerequisites-for-local-development)
-- [Setup and Installation](#setup-and-installation)
-- [Database Schema](#database-schema)
-- [Seeding](#seeding)
-- [API Reference](#api-reference)
-- [Documentation](#documentation)
-
----
-
-## Overview
-
-PokeIQ is a web application meant to challenge players with Pokémon knowledge quizzes.
-
-Data is sourced from [PokeAPI](https://pokeapi.co/)
-
----
-
-## Features
-
-- [Current WIP] **Damage Relations Quiz** — Drag-and-drop for categorizing Type matchups
-- [🚧] **Who's that Pokemon Quiz** - Guess the Pokemon based on a silhoutte
----
-
-## Tech Stack
-
-| Layer | Technology |
-|---|---|
-| **Frontend** | React 18, React DnD, React Bootstrap|
-| **Backend** | Node.js, Express |
-| **Database** | AWS DynamoDB (AWS SDK v3) |
-| **Infrastructure** | Docker, Docker Compose |
-| **Dev Tools** | Storybook, JSDoc |
-
----
-
-## Prerequisites for local development
-
-- [Node.js](https://nodejs.org/) v18+
-- [Docker](https://www.docker.com/)
-- An AWS account with:
-  - Two DynamoDB tables created (see [Database Schema](#database-schema))
-  - An IAM user with `AmazonDynamoDBFullAccess` permission (or scoped read/write permissions) and access keys
-
----
-
-## Setup and Installation
-Make sure to complete the [Prerequisites](#prerequisites-for-local-development) before doing this section
-### 1. Clone the repository
+Install Docker with Compose v2 and Node.js 24 with npm. Start Docker, then run these commands from the repository root:
 
 ```bash
-git clone https://github.com/btruong178/PokeIQ.git
-cd PokeIQ
+npm run docker:dev -- --build
+npm run docker:seed
 ```
 
-### 2. Create the environment file
+Open [http://localhost:3000](http://localhost:3000). Docker starts the frontend, backend, and local database in the `pokeiq-dev` Compose project.
 
-Create a file named `.env.backend` in the **project root**. Docker Compose will automatically load it for the backend container.
+### Load quiz data
 
-See [Database Schema](#database-schema) for table names
+The backend initializes the local tables at startup. Run `npm run docker:seed` separately to initialize or validate the tables and load all 18 types and Pokémon IDs 1–1025 from PokeAPI. Seeding requires internet access but no AWS credentials. You can rerun it safely; records are replaced by their keys, not duplicated.
 
-Set up an IAM user with the permissions to access DynamoDB & other necessary AWS services
+### Everyday commands
 
-```env
-PORT=80
-DYNAMODB_TABLE_NAME_POKEMON=YourPokemonTableName
-DYNAMODB_TABLE_NAME_TYPES=YourTypesTableName
-AWS_ACCESS_KEY_ID=YourAWSAccessKeyId
-AWS_SECRET_ACCESS_KEY=YourAWSSecretAccessKey
-AWS_REGION=your-aws-region
-```
+| Command | What it does |
+| --- | --- |
+| `npm run docker:dev` | Start the dev stack again |
+| `npm run docker:dev -- --build` | Build and start the dev stack |
+| `npm run docker:seed` | Initialize and seed local DynamoDB |
+| `npm run docker:logs` | Check logs if startup fails |
+| `npm run docker:down` | Stop the stack without deleting local data |
+| `npm run docker:reset` | Remove PokeIQ dev containers, locally built service images, networks, and volumes |
 
-> See `.env.example` for reference.
+**Warning:** Reset permanently deletes local DynamoDB data and Compose-managed volumes.
 
-### 3. Run with Docker
+If a port is busy, try `POKEIQ_FRONTEND_PORT=3001 POKEIQ_BACKEND_PORT=8081 npm run docker:dev -- --build` and open [http://localhost:3001](http://localhost:3001). To change the default ports, edit the `ports` entries for `frontend` and `backend` in `infra/compose.dev.yaml`; the defaults are `3000` and `8080`, respectively.
 
----
+## Project layout
 
-**First run** — build images and start containers:
-```bash
-npm run docker:dev:build
-```
+- `apps/web`: React app, quiz features, shared UI, and Storybook examples.
+- `apps/api`: Express API, DynamoDB access, and local initialization and seeding.
+- `infra`: Docker Compose, the DynamoDB Local image, and [deployment planning](infra/DEPLOYMENT.md).
+- `JSDocs`: Documentation configuration and generated frontend and backend references.
 
----
+## Developer docs
 
-**Seed DynamoDB Tables** — Add Data to Database
-
-Once containers are up and running:
-
-```bash
-npm run docker:exec:backend
-```
-
-Then choose the seeding option for these commands:
-
-```bash
-npm run dynamodb:seed:pokemon
-```
-```bash
-npm run dynamodb:seed:dmg
-```
-
----
-
-**Subsequent runs** — start without rebuilding:
-```bash
-npm run docker:dev
-```
-
----
-
-**Stop containers**
-```bash
-npm run docker:down
-```
-
----
-
-| Service | URL |
-|---|---|
-| Frontend | http://localhost:3000 |
-| Backend | http://localhost:80 |
-
----
-
-## Database Schema
-
-Data is populated from [PokeAPI](https://pokeapi.co/).
-
-### Table: `pokemon`
-
-Stores individual Pokémon records.
-
-| Attribute | Type | Key |
-|---|---|---|
-| `id` | Number | Partition key |
-| `name` | String | e.g. `"Bulbasaur"`|
-| `type` | String | e.g. `"Grass/Poison"` |
-
-**Example item:**
-```json
-{
-  "id": 1,
-  "name": "Bulbasaur",
-  "type": "Grass/Poison"
-}
-```
-
-### Table: `types`
-
-Stores Type matchup data (damage relations) for each of the 18 Pokémon types.
-
-| Attribute | Type | Key |
-|---|---|---|
-| `name` | String | Partition key |
-| `id` | Number | |
-| `damage_relations` | Map | |
-
-**Example item:**
-```json
-{
-  "id": 10,
-  "name": "fire",
-  "damage_relations": {
-    "double_damage_from": [
-      { "name": "ground", "url": "https://pokeapi.co/api/v2/type/5/" },
-      { "name": "rock",   "url": "https://pokeapi.co/api/v2/type/6/" },
-      { "name": "water",  "url": "https://pokeapi.co/api/v2/type/11/" }
-    ],
-    "double_damage_to": [
-      { "name": "bug",   "url": "https://pokeapi.co/api/v2/type/7/" },
-      { "name": "steel", "url": "https://pokeapi.co/api/v2/type/9/" },
-      { "name": "grass", "url": "https://pokeapi.co/api/v2/type/12/" },
-      { "name": "ice",   "url": "https://pokeapi.co/api/v2/type/15/" }
-    ],
-    "half_damage_from": [
-      { "name": "bug",   "url": "https://pokeapi.co/api/v2/type/7/" },
-      { "name": "steel", "url": "https://pokeapi.co/api/v2/type/9/" },
-      { "name": "fire",  "url": "https://pokeapi.co/api/v2/type/10/" },
-      { "name": "grass", "url": "https://pokeapi.co/api/v2/type/12/" },
-      { "name": "ice",   "url": "https://pokeapi.co/api/v2/type/15/" },
-      { "name": "fairy", "url": "https://pokeapi.co/api/v2/type/18/" }
-    ],
-    "half_damage_to": [
-      { "name": "rock",   "url": "https://pokeapi.co/api/v2/type/6/" },
-      { "name": "fire",   "url": "https://pokeapi.co/api/v2/type/10/" },
-      { "name": "water",  "url": "https://pokeapi.co/api/v2/type/11/" },
-      { "name": "dragon", "url": "https://pokeapi.co/api/v2/type/16/" }
-    ],
-    "no_damage_from": [],
-    "no_damage_to":   []
-  }
-}
-```
-
----
-
-## Seeding
-
-Prerequisites:
-- The "pokemon" and "types" table should be created with the correct schema
-- Environment variables should be filled out in the "env.backend" file including IAM user credentials
-
-Seed scripts fetch data from the PokeAPI and write it to DynamoDB. They must be run from within the backend package after the `.env.backend` variables are available in your environment.
-
-> If not done already, build the images:
-> ```bash
-> npm run docker:dev:build
-> ```
-
-> Ensure containers are running:
-> ```bash
-> npm run docker:dev
-> ```
-
-> Scripts must be run within the backend container:
-> ```bash
-> npm run docker:exec:backend
-> ```
-
-Then run the seed commands below from inside the container.
-
-### Seed Pokémon data
-
-```bash
-npm run dynamodb:seed:pokemon
-```
-
-An interactive CLI will prompt you to:
-1. **Seed** — choose a start and end Pokémon ID (1–1025)
-2. **Batch Delete** — remove a range of Pokémon by ID
-3. **Get** — fetch a single Pokémon by ID
-
-### Seed Type damage relations
-
-```bash
-npm run dynamodb:seed:dmg
-```
-
-An interactive CLI will prompt you to:
-1. **Seed** — fetches all 18 types from PokeAPI and writes them to the types table
-2. **Get** — fetch a single type by name (e.g. `fire`)
-3. **Batch Delete** — remove all type records from the table
-
----
-
-## API Reference
-
-### DynamoDB
-
-Routes are mounted under `/dynamoDB-api`. The backend runs on port `80`.
-
-| Method | Endpoint | Description |
-|---|---|---|
-| `GET` | `/dynamoDB-api/health-check` | Verify DynamoDB connectivity |
-| `GET` | `/dynamoDB-api/random-pokemon` | Return a random Pokémon (ID 1–1025) |
-| `GET` | `/dynamoDB-api/damage-relations/:type` | Return damage relations for a given type name (e.g. `fire`) |
-
-**Example responses:**
-
-`GET /dynamoDB-api/random-pokemon`
-```json
-{
-  "status": "success",
-  "item": { "id": 25, "name": "Pikachu", "type": "Electric" }
-}
-```
-`GET /dynamoDB-api/damage-relations/fire`
-
-- [Damage Relations structure](#database-schema)
-```json
-{
-  "status": "success",
-  "item": {
-    "id": 10,
-    "name": "fire",
-    "damage_relations": {"..."}
-  }
-}
-```
-
----
-
-## Documentation
-
-### JSDoc
-
-```bash
-npm run jsdocs
-```
-Generated docs are output to the `docs/` directory
-
-There are separate docs for both front and back end:
-- `docs/frontend/index.html`
-- `docs/backend/index.html`
-
-### Storybook
-
-```bash
-npm run storybook
-```
-Browse React Components in Isolation
-
-Storybook runs on http://localhost:6006.
+- **Storybook:** Run `npm --prefix apps/web ci`, then `npm run storybook`. Open [http://localhost:6006](http://localhost:6006).
+- **JSDoc:** Generate the docs with `npm ci` and `npm run jsdocs`, then open them from disk in your default browser with `npm run jsdocs:open`

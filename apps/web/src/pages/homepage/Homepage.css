@@ -1,0 +1,83 @@
+.welcome {
+  font-size: 3rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #FFFFFF;
+  text-shadow: 2px 2px 4px #000000;
+  letter-spacing: 1px;
+}
+
+.introduction {
+  font-size: 1.2rem;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: #FFFFFF;
+  text-shadow: 1px 1px 2px #000000;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.hr-line {
+  width: 60%;
+  height: 2px;
+  background: white;
+  border: none;
+  margin: 0 auto 1rem;
+}
+
+.pokeball {
+  width: 70px;
+  height: 70px;
+}
+
+.transform-Y {
+  transform: rotateY(180deg);
+}
+
+.section {
+  min-height: calc(100vh - 80px);
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 5rem;
+}
+
+.background {
+  background-image: url('../../assets/images/pokeEvee.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: top;
+  background-color: rgba(0, 0, 0, 0.6);
+  background-blend-mode: darken;
+  background-attachment: fixed;
+}
+
+@media (max-width: 768px) {
+  .welcome {
+    font-size: 2.5rem;
+  }
+
+  .pokeball {
+    width: 50px;
+    height: 50px;
+  }
+
+  .introduction {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .section {
+    padding-top: 3rem;
+  }
+
+  .welcome {
+    font-size: 2rem;
+  }
+
+  .hr-line {
+    width: 80%;
+  }
+}
