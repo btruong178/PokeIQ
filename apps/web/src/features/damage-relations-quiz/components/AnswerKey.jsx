@@ -3,6 +3,11 @@ import { useEffect, useRef } from 'react';
 import Button from 'react-bootstrap/Button';
 import { gradeRound } from '../logic/grade-round.js';
 
+/**
+ * Formats a board multiplier for display.
+ * @param {string} multiplier - Board multiplier such as x0.5.
+ * @returns {string} The same value in display form, such as 0.5×.
+ */
 function displayMultiplier(multiplier) {
     return multiplier.slice(1) + '×';
 }

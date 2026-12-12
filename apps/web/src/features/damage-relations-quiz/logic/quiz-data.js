@@ -58,13 +58,19 @@ import chart from "../data/types.json";
  * @param {string} name - Name from the bundled dataset.
  * @returns {string} Name with its first letter capitalized.
  */
-export const capitalizeFirstLetter = name => name.charAt(0).toUpperCase() + name.slice(1);
+const capitalizeFirstLetter = name => name.charAt(0).toUpperCase() + name.slice(1);
 /**
  * All selectable attacking types in board order.
  * @type {string[]}
  */
 export const availableTypes = Object.keys(chart).map(capitalizeFirstLetter);
 
+/**
+ * Picks a random item.
+ * @template T
+ * @param {T[]} items - Non-empty list to choose from.
+ * @returns {T} One randomly selected item.
+ */
 function pick(items) {
     return items[Math.floor(Math.random() * items.length)];
 }

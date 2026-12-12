@@ -3,6 +3,11 @@ import { useState } from 'react';
 import { Button, Form, Modal } from 'react-bootstrap';
 import { typesToMove } from '../logic/bulk-move.js';
 
+/**
+ * Formats a board zone key as a readable label.
+ * @param {string} zone - Zone key from the answer board.
+ * @returns {string} Human-readable zone name.
+ */
 function zoneLabel(zone) {
     return zone === 'unSelected' ? 'Unselected' : zone.replaceAll('-', ' ');
 }

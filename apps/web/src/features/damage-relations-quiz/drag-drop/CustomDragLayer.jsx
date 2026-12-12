@@ -7,6 +7,7 @@ import { useDragLayer } from 'react-dnd';
 import './CustomDragLayer.css';
 import { styleLookup } from './type-styles.js';
 
+/** Fixed, non-interactive styles that keep the drag preview above the page. */
 const layerStyles = {
     position: 'fixed',
     pointerEvents: 'none',

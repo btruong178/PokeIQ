@@ -3,6 +3,7 @@
  */
 import { useState, useEffect } from 'react';
 
+/** Media query matching the layout's mobile breakpoint. */
 const MOBILE_QUERY = '(max-width: 768px)';
 
 /**

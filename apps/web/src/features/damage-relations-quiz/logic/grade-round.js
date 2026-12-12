@@ -4,6 +4,12 @@
  */
 import { availableTypes, getType } from './quiz-data.js';
 
+/**
+ * Gets one attacking type's damage factor against a single defending type.
+ * @param {string} attacker - Attacking type name as stored in the chart.
+ * @param {module:DamageRelations-Logic~DamageRelations} relations - Defender's damage relations.
+ * @returns {number} 0, 0.5, 1, or 2.
+ */
 function incomingFactor(attacker, relations) {
     const matches = entry => entry.name === attacker;
     if (relations.no_damage_from.some(matches)) return 0;
