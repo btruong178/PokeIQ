@@ -1,11 +1,10 @@
 .damage-relations-container {
-    min-height: calc(100vh - 80px);
+    flex: 1 0 auto;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: start;
     width: 100%;
-    height: 100%;
 }
 
 .type-effectiveness-zones-container {
@@ -14,8 +13,147 @@
     align-items: center;
     justify-content: center;
     width: 100%;
-    height: 100%;
     flex: 1 0 auto;
     background-color: rgb(165, 42, 42);
     border-bottom: 1px solid #FFFFFF;
+}
+@media (width > 768px) {
+    .damage-relations-container {
+        min-height: 100vh;
+        min-height: 100dvh;
+    }
+
+    .type-effectiveness-zones-container {
+        display: grid;
+        align-items: stretch;
+        justify-content: stretch;
+    }
+
+    .type-effectiveness-zones-container .dropzone {
+        height: auto;
+        align-items: stretch;
+    }
+
+    .dropzone > .container-fluid {
+        display: grid;
+    }
+
+    .dropzone .dropzone-content {
+        min-height: 0;
+        padding: clamp(0.5rem, 1.5vh, 1.25rem);
+    }
+
+    .quiz-info-buttons {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+@media (768px < width < 992px) {
+    .unSelected-buttons > .row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr));
+        gap: 0.25rem;
+        margin: 0;
+    }
+
+    .unSelected-buttons > .row > div {
+        width: auto;
+        margin: 0;
+        padding: 0;
+    }
+
+    .unSelected-buttons .draggable-type {
+        margin: 0;
+        padding: 0.375rem 0.25rem;
+    }
+
+    .dropzone-header {
+        padding-inline: 0.25rem;
+    }
+
+    .dropzone-header h5 {
+        font-size: 1rem;
+    }
+}
+
+.quiz-review-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.625rem;
+    width: 100%;
+    padding: 0.5rem;
+    background: #2d2e2e;
+}
+
+.quiz-review-actions button {
+    min-height: 44px;
+    border-radius: 2rem;
+    padding-inline: 1.25rem;
+}
+
+@media (768px < width < 992px) and (max-height: 600px) {
+    .dropzone > .container-fluid > .row > :first-child {
+        width: 25%;
+    }
+
+    .dropzone > .container-fluid > .row > :last-child {
+        width: 75%;
+    }
+
+    .type-effectiveness-zones-container .dropzone {
+        padding-block: 0.25rem;
+    }
+}
+
+.quiz-review-actions .btn-hint {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #542c78;
+    --bs-btn-border-color: #a47acc;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #6b3b95;
+    --bs-btn-hover-border-color: #6b3b95;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #40205e;
+    --bs-btn-active-border-color: #40205e;
+    font-weight: 600;
+}
+
+.quiz-review-actions .btn-give-up {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #852b36;
+    --bs-btn-border-color: #c67179;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #9c3441;
+    --bs-btn-hover-border-color: #dc8991;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #69222c;
+    --bs-btn-active-border-color: #c67179;
+    font-weight: 600;
+}
+
+.quiz-review-actions .btn-hint:focus-visible,
+.quiz-review-actions .btn-give-up:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+.answer-key {
+    width: min(100%, 42rem);
+    margin-inline: auto;
+    padding: clamp(1rem, 4vw, 2.5rem);
+}
+
+.answer-key-zone {
+    padding-block: 0.75rem;
+    border-block-start: 1px solid #565656;
+}
+
+.answer-key-zone dt {
+    color: #ffebc4;
+}
+
+.answer-key-zone dd {
+    margin: 0.25rem 0 0;
 }

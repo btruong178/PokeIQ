@@ -1,25 +1,19 @@
 /**
- * @file Module that define the reducer functions for the Damage Relations Quiz.
+ * @file Maintains the quiz board as players move types and change damage multipliers.
  * @module DamageRelations-Reducers
  */
 
 
 /**
  * @typedef {Object} responseState
- * @property {Object} unSelected - Holds the unselected multipliers
- * @property {string[]} unSelected.N/A - Array of unselected types
- * @property {Object} Immune-To - Holds the immune multipliers
- * @property {string[]} Immune-To.x0 - Array of immune types
- * @property {Object} Resistant-To - Holds the resistant multipliers
- * @property {string[]} Resistant-To.x0.5 - Array of types resistant with x0.5 multiplier
- * @property {string[]} Resistant-To.x0.25 - Array of types resistant with x0.25 multiplier
- * @property {Object} Normally-Damaged - Holds the normally damaged multipliers
- * @property {string[]} Normally-Damaged.x1 - Array of normally damaged types
- * @property {Object} Weak-To - Holds the weak multipliers
- * @property {string[]} Weak-To.x2 - Array of types weak with x2 multiplier
- * @property {string[]} Weak-To.x4 - Array of types weak with x4 multiplier
+ * @property {Object.<string, string[]>} unSelected - Unplaced type names in the N/A bucket.
+ * @property {Object.<string, string[]>} Immune-To - Attackers assigned to x0.
+ * @property {Object.<string, string[]>} Resistant-To - Attackers assigned to x0.5 or x0.25.
+ * @property {Object.<string, string[]>} Normally-Damaged - Attackers assigned to x1.
+ * @property {Object.<string, string[]>} Weak-To - Attackers assigned to x2 or x4.
  */
 
+import { bulkMove } from "./bulk-move.js";
 import { availableTypes } from "./quiz-data.js";
 import { defaultResponseState } from "./quiz-defaults.js";
 
@@ -27,8 +21,8 @@ import { defaultResponseState } from "./quiz-defaults.js";
  * @function userResponseReducer
  * @param {module:DamageRelations-Reducers~responseState} state - Current board state.
  * @param {Object} action - Requested board update.
- * @param {("MOVE_TYPE"|"RESET"|"SWITCH_MULTIPLIER")} action.command - Operation to run.
- * @param {Object} [action.payload] - Type and target details for move or multiplier actions.
+ * @param {("MOVE_TYPE"|"BULK_MOVE"|"RESET"|"SWITCH_MULTIPLIER")} action.command - Operation to run.
+ * @param {Object} [action.payload] - MOVE_TYPE uses typeToMove, effectiveness, multiplier. SWITCH_MULTIPLIER uses type and multiplier. BULK_MOVE uses source, destination, multiplier (see {@link module:QuizBulkMoves~BulkSelection}).
  * @returns {module:DamageRelations-Reducers~responseState} Updated board, or the previous state if no action applies.
  * @description
  * Reducer function to manage the state of the answer object in the Damage Relations Quiz
@@ -37,6 +31,7 @@ import { defaultResponseState } from "./quiz-defaults.js";
  * 
  * Commands:
  * - MOVE_TYPE: Moves a type to a new effectiveness category and multiplier
+ * - BULK_MOVE: Applies one move from a zone or the whole quiz to a destination bucket.
  * - RESET: Resets the answer object to its default state
  * - SWITCH_MULTIPLIER: Switches a type's multiplier within its effectiveness category
  * 
@@ -78,6 +73,8 @@ export const userResponseReducer = (state, action) => {
     }
 
     switch (action.command) {
+        case 'BULK_MOVE':
+            return bulkMove(state, action.payload);
         case 'MOVE_TYPE':
             const { typeToMove, effectiveness, multiplier } = action.payload;
             const newState = JSON.parse(JSON.stringify(state));

@@ -166,3 +166,11 @@
     --type-bg: #EF70EF;
     --type-border: #BE52BE;
 }
+
+@media (max-width: 768px) {
+    .draggable-type,
+    .draggable-type:hover {
+        cursor: default;
+        touch-action: pan-y pinch-zoom;
+    }
+}

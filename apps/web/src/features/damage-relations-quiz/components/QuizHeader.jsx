@@ -7,7 +7,6 @@ import UnSelectedButtons from '../drag-drop/UnselectedZone.jsx';
 import { Container, Row, Col, Button } from 'react-bootstrap';
 import HowToPlayModal from './HowToPlayModal.jsx';
 import useIsMobile from 'shared/hooks/use-is-mobile.js';
-import UnSelectedModal from '../drag-drop/UnselectedModal.jsx';
 import { useState } from 'react';
 
 /**
@@ -23,8 +22,8 @@ import { useState } from 'react';
  * @param {boolean} props.random - Indicates if the quiz is in random mode.
  * @param {string} props.TypeMode - The current type mode ("Single", "Dual", or "Pokemon")
  * @param {module:DamageRelations-Logic~QuizPokemon} props.pokemon - Current Pokémon or pre-selection placeholder.
- * @param {function(boolean): void} props.setQuiz - Switches between quiz setup and the board.
- * @param {function(): Promise<void>} props.formHandleSubmit - Loads another round using the current quiz settings.
+ * @param {function(): void} props.onReselect - Clears the round and returns to setup.
+ * @param {function(): void} props.formHandleSubmit - Loads another round using the current quiz settings.
  * @param {module:DamageRelations-Reducers~responseState} props.AnswerObject - Current answer board.
  * @param {function(Object): void} props.dispatchAnswerObject - Sends an update to the answer reducer.
  * @returns {React.ReactElement} The DamageRelationsHeader component
@@ -36,7 +35,7 @@ const DamageRelationsHeader = ({
     random,
     TypeMode,
     pokemon,
-    setQuiz,
+    onReselect,
     formHandleSubmit,
     AnswerObject,
     dispatchAnswerObject
@@ -48,7 +47,7 @@ const DamageRelationsHeader = ({
         <div className="quiz-header-container">
             <Container fluid>
                 <Row className="justify-content-center">
-                    <Col xs={12} md={4}>
+                    <Col xs={12} md={isMobile ? 12 : 4}>
                         <Container fluid className="quiz-info">
                             <div className="d-flex justify-content-center align-items-center">
                                 <h5>Quiz Selection</h5>
@@ -86,7 +85,7 @@ const DamageRelationsHeader = ({
                                 <Button
                                     variant="none"
                                     className="reselect-button"
-                                    onClick={() => { dispatchAnswerObject({ command: "RESET" }); setQuiz(false); }}
+                                    onClick={onReselect}
                                 >
                                     Re-select
                                 </Button>

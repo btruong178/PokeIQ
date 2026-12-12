@@ -4,7 +4,6 @@
 import 'shared/ui/error-modal/ErrorModal.css';
 
 /**
- * @memberof module:Backend-Utils
  * @description
  * Component to display an error message in a user friendly interface.
  * @param {Object} props - Modal options.

@@ -1,11 +1,10 @@
 /**
- * @file Mounts the PokeIQ app with browser routing and React Strict Mode.
+ * @file Mounts the PokeIQ app with React Strict Mode.
  * @module FrontendEntry
  */
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import reportWebVitals from './app/report-web-vitals.js';
-import { BrowserRouter } from 'react-router-dom';
 import App from './app/App.jsx';
 
 
@@ -13,9 +12,7 @@ import App from './app/App.jsx';
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
+    <App />
   </React.StrictMode>
 );
 

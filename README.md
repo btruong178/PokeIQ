@@ -1,47 +1,31 @@
 # PokeIQ
 
-PokeIQ is a web app for practicing Pokémon type matchups. In the Damage Relations Quiz, drag types into the right effectiveness groups for a single type, a dual type, or a randomly selected Pokémon.
+PokeIQ is a static app for practicing Pokémon type matchups. Choose a single type, a dual type, or a random Pokémon and place attacking types into effectiveness groups.
 
-The app uses React, Express, and [PokeAPI](https://pokeapi.co/). Local development runs in Docker with DynamoDB Local. You don't need an AWS account, AWS credentials, or an environment file.
+## Tech stack
+
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+[![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
+[![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
+[![Node.js](https://img.shields.io/badge/Node.js-5FA04E?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![Storybook](https://img.shields.io/badge/Storybook-FF4785?logo=storybook&logoColor=white)](https://storybook.js.org/)
+[![Vitest](https://img.shields.io/badge/Vitest-6E9F18?logo=vitest&logoColor=white)](https://vitest.dev/)
 
 ## Run locally
 
-Install Docker with Compose v2 and Node.js 24 with npm. Start Docker, then run these commands from the repository root:
+Use Node.js 24 and npm. From the repository root run:
 
-```bash
-npm run docker:dev -- --build
-npm run docker:seed
+```sh
+npm ci --prefix apps/web
+npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Docker starts the frontend, backend, and local database in the `pokeiq-dev` Compose project.
+Open [localhost:3000](http://localhost:3000). Run `npm test` to check the quiz and `npm run build` to create the production files in `apps/web/build/`.
 
-### Load quiz data
 
-The backend initializes the local tables at startup. Run `npm run docker:seed` separately to initialize or validate the tables and load all 18 types and Pokémon IDs 1–1025 from PokeAPI. Seeding requires internet access but no AWS credentials. You can rerun it safely; records are replaced by their keys, not duplicated.
+## Development references
 
-### Everyday commands
+- Run `npm run storybook` to browse components at [localhost:6006](http://localhost:6006), or `npm run storybook:build` for the static component reference.
+- Run `npm ci` then `npm run jsdocs:run` to rebuild the [frontend reference](JSDocs/generated/frontend/index.html) and open it in your default browser. See the [JSDoc guide](JSDocs/README.md).
 
-| Command | What it does |
-| --- | --- |
-| `npm run docker:dev` | Start the dev stack again |
-| `npm run docker:dev -- --build` | Build and start the dev stack |
-| `npm run docker:seed` | Initialize and seed local DynamoDB |
-| `npm run docker:logs` | Check logs if startup fails |
-| `npm run docker:down` | Stop the stack without deleting local data |
-| `npm run docker:reset` | Remove PokeIQ dev containers, locally built service images, networks, and volumes |
-
-**Warning:** Reset permanently deletes local DynamoDB data and Compose-managed volumes.
-
-If a port is busy, try `POKEIQ_FRONTEND_PORT=3001 POKEIQ_BACKEND_PORT=8081 npm run docker:dev -- --build` and open [http://localhost:3001](http://localhost:3001). To change the default ports, edit the `ports` entries for `frontend` and `backend` in `infra/compose.dev.yaml`; the defaults are `3000` and `8080`, respectively.
-
-## Project layout
-
-- `apps/web`: React app, quiz features, shared UI, and Storybook examples.
-- `apps/api`: Express API, DynamoDB access, and local initialization and seeding.
-- `infra`: Docker Compose, the DynamoDB Local image, and [deployment planning](infra/DEPLOYMENT.md).
-- `JSDocs`: Documentation configuration and generated frontend and backend references.
-
-## Developer docs
-
-- **Storybook:** Run `npm --prefix apps/web ci`, then `npm run storybook`. Open [http://localhost:6006](http://localhost:6006).
-- **JSDoc:** [Frontend JSDoc](http://localhost:3000/jsdocs/frontend/) · [Backend JSDoc](http://localhost:3000/jsdocs/backend/). These open in your browser while the local dev stack is running. If you changed the frontend port, use that port in the URL. To regenerate, run `npm ci`, then `npm run jsdocs`. See the [JSDoc guide](JSDocs/README.md) for layout and commenting conventions.

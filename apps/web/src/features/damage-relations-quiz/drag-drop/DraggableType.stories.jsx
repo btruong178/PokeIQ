@@ -23,7 +23,7 @@ export default {
     args: {
         type: "Fire",
         multiplier: "x2",
-        TypeMode: "Single",
+        TypeMode: "Dual",
         pokemon: defaultPokemon
     },
     argTypes: {
@@ -39,8 +39,8 @@ export default {
             }
         },
         TypeMode: {
-            control: false,
-            table: { disable: true }
+            control: "select",
+            options: ["Single", "Dual"]
         },
         pokemon: {
             control: false,
@@ -66,7 +66,11 @@ export const Default = {
             "x0.25": "x0.5",
         }
 
-        const handleDispatch = () => {
+        const handleDispatch = ({ command }) => {
+            if (command === "MOVE_TYPE") {
+                updateArgs({ multiplier: "Unselected" });
+                return;
+            }
             if (args.multiplier === "N/A" || args.multiplier === "x1" || args.multiplier === "x0") {
                 return;
             }

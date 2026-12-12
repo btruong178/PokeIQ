@@ -16,7 +16,7 @@ const pokemonList = {
     Pikachu: { id: 25, name: "Pikachu", type: ["Electric"], dmg_data: {} },
     Charizard: { id: 6, name: "Charizard", type: ["Fire", "Flying"], dmg_data: {} },
     Bulbasaur: { id: 1, name: "Bulbasaur", type: ["Grass", "Poison"], dmg_data: {} },
-    Pigeotto: { id: 22, name: "Pigeotto", type: ["Normal", "Flying"], dmg_data: {} },
+    Pidgeotto: { id: 17, name: "Pidgeotto", type: ["Normal", "Flying"], dmg_data: {} },
     Gyarados: { id: 130, name: "Gyarados", type: ["Water", "Flying"], dmg_data: {} },
     Onix: { id: 95, name: "Onix", type: ["Rock", "Ground"], dmg_data: {} },
     Eevee: { id: 133, name: "Eevee", type: ["Normal"], dmg_data: {} },
@@ -55,12 +55,12 @@ export default {
         },
         pokemon: {
             control: 'select',
-            options: ["Pikachu", "Charizard", "Bulbasaur", "Pigeotto", "Gyarados", "Onix", "Eevee", "Sprigatito"],
+            options: ["Pikachu", "Charizard", "Bulbasaur", "Pidgeotto", "Gyarados", "Onix", "Eevee", "Sprigatito"],
             mapping: {
                 Pikachu: pokemonList.Pikachu,
                 Charizard: pokemonList.Charizard,
                 Bulbasaur: pokemonList.Bulbasaur,
-                Pigeotto: pokemonList.Pigeotto,
+                Pidgeotto: pokemonList.Pidgeotto,
                 Gyarados: pokemonList.Gyarados,
                 Onix: pokemonList.Onix,
                 Eevee: pokemonList.Eevee,
@@ -71,7 +71,7 @@ export default {
             control: false,
             table: { disable: true },
         },
-        setQuiz: {
+        onReselect: {
             control: false,
             table: { disable: true },
         },
@@ -91,14 +91,9 @@ export default {
         random: false,
         TypeMode: 'Single',
         pokemon: pokemonList.Pikachu,
-        setQuiz: () => { },
+        onReselect: action('Re-select'),
         AnswerObject: defaultResponseState,
-        dispatchAnswerObject: () => action('Re-select')({
-            Action: 'Form Component is rendered so user can change their selections',
-            Random: 'Also triggered when user clicks the "Randomize" button as the internal workings of the "Random" function' +
-                'quickly uses the form component to reset the quiz state before fetching new ' +
-                'data and re-rendering the form with new selections'
-        })
+        dispatchAnswerObject: action('Board update'),
     },
 };
 /**

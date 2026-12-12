@@ -13,6 +13,8 @@ import useIsMobile from 'shared/hooks/use-is-mobile.js';
  * @memberof module:DamageRelations-ReactDND
  * @description
  * DraggableType is a React component that represents a draggable Pokémon type button within the DropZone components in the Damage Relations Quiz.
+ * On desktop, dragging moves the type and clicking a placed chip returns it to Unselected.
+ * On small screens the picker handles placement. The multiplier button still switches factors for dual-type defenders.
  * @param {Object} props - The component's properties
  * @param {string} props.type - The Pokémon type represented by this draggable button
  * @param {string} props.multiplier - The current damage multiplier for this type (e.g., "x2", "x0.5", "N/A")
@@ -40,7 +42,6 @@ const DraggableType = ({ type, multiplier, dispatchAnswerObject, TypeMode, pokem
 
     // Handle click event to send the type back to the unSelected zone
     const sendBacktoUnSelectedOnClick = () => {
-        console.log("Is Mobile:", isMobile);
         if (multiplier === "N/A") {
             console.log("Type is already in unSelected");
             return;
@@ -62,14 +63,14 @@ const DraggableType = ({ type, multiplier, dispatchAnswerObject, TypeMode, pokem
 
     return (
         <div
-            ref={drag}
+            ref={isMobile ? null : drag}
             className={[
                 'draggable-type',
                 styleLookup[type],
                 multiplier === 'N/A' ? 'unselected' : '',
                 collectObject.isDragging ? 'dragging' : ''
             ].join(' ')}
-            onClick={sendBacktoUnSelectedOnClick}
+            onClick={isMobile ? undefined : sendBacktoUnSelectedOnClick}
         >
             {type}
             {multiplier !== "N/A" && (

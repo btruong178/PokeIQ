@@ -1,48 +1,21 @@
-/**
- * @file Previews reusable error overlays across user flows.
- * @module storybook/utilities/Error-Modal
- */
-import ErrorModal from "shared/ui/error-modal/ErrorModal.jsx";
-import Homepage from "pages/homepage/Homepage.jsx";
-import About from "pages/about/About.jsx";
+/** @file Open and dismiss a setup validation error. */
+import { useState } from 'react';
+import ErrorModal from './ErrorModal.jsx';
 
-export default {
-    title: 'Utilities/Error Modal',
-    component: ErrorModal,
-    parameters: {
-        docs: {
-            description: {
-                component: 'Component to display error messages.',
-            },
-        },
-    },
-};
+export default { title: 'Utilities/Error Modal', component: ErrorModal };
 
-/**
- * Default error message and dismissal control.
- */
+function ErrorExample({ message }) {
+    const [open, setOpen] = useState(false);
+    return <>
+        <button onClick={() => setOpen(true)}>Show validation error</button>
+        {open && <ErrorModal message={message} onClose={() => setOpen(false)} />}
+    </>;
+}
+
 export const Default = {
-    args: {
-        message: 'Error message Here',
+    args: { message: 'Cannot have the same type twice' },
+    render: args => <ErrorExample {...args} />,
+    play: async ({ canvas, userEvent }) => {
+        await userEvent.click(canvas.getByRole('button', { name: 'Show validation error' }));
     },
-    render: ({ message }) => <ErrorModal message={message} />,
 };
-
-/**
- * Error message for the homepage.
- */
-export const HomepageError = {
-    args: {
-        message: 'Error message Here',
-    },
-    render: ({ message }) => <div className="sb-raw-homepage"><Homepage /><ErrorModal message={message} /></div>,
-}
-/**
- * Error message for the About page.
- */
-export const AboutPageError = {
-    args: {
-        message: 'Error message Here',
-    },
-    render: ({ message }) => <div className="sb-raw-about"><About /><ErrorModal message={message} /></div>,
-}

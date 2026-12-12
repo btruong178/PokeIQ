@@ -1,6 +1,5 @@
 /**
- * @file Modal component for unselected types
- * Used only for mobile users as the drag and drop functionality is replaced with tap to select for them.
+ * @file Standalone instructions panel for the unselected types. The live quiz uses the picker inside DropZone.
  */
 import './UnselectedModal.css';
 /**

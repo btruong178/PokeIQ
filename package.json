@@ -3,16 +3,14 @@
   "version": "1.0.0",
   "type": "module",
   "description": "A Website that helps test the User's knowledge about Pokemon through Quizzes.",
-  "main": "index.js",
   "scripts": {
-    "jsdocs": "node JSDocs/build.cjs",
+    "start": "npm --prefix apps/web run start --",
+    "test": "npm --prefix apps/web run test --",
+    "build": "npm --prefix apps/web run build --",
     "storybook": "npm --prefix apps/web run storybook --",
-    "docker:dev": "docker compose --project-name pokeiq-dev -f infra/compose.dev.yaml up -d",
-    "docker:down": "docker compose --project-name pokeiq-dev -f infra/compose.dev.yaml down",
-    "docker:reset": "docker compose --project-name pokeiq-dev -f infra/compose.dev.yaml down --rmi local --volumes --remove-orphans",
     "storybook:build": "npm --prefix apps/web run storybook:build --",
-    "docker:logs": "docker compose --project-name pokeiq-dev -f infra/compose.dev.yaml logs --tail=100",
-    "docker:seed": "docker compose --project-name pokeiq-dev -f infra/compose.dev.yaml exec -T --interactive=false backend npm run dynamodb:init:local && docker compose --project-name pokeiq-dev -f infra/compose.dev.yaml exec -T --interactive=false backend npm run dynamodb:seed:local"
+    "jsdocs": "node JSDocs/build.cjs",
+    "jsdocs:run": "npm run jsdocs && node JSDocs/open.cjs"
   },
   "keywords": [],
   "author": "",

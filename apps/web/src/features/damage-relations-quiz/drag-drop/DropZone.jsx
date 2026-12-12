@@ -11,7 +11,7 @@ import React from 'react';
  * @memberof module:DamageRelations-ReactDND
  * @description
  * DropZone is a React component that represents a drop target for draggable Pokémon types in the Damage Relations Quiz.
- * Populates itself with DraggableType components based on the current state of the AnswerObject.
+ * Above 768px, dropping a type moves it to the primary multiplier. At 768px and below, the zone picker adds or removes types while placed chips allow scrolling.
  * @param {Object} props - The component's properties
  * @param {string} props.type_effectiveness - The effectiveness category of the type
  * @param {string} props.type_multiplier - The multiplier for the type effectiveness
@@ -97,13 +97,49 @@ const DropZone = ({
             ? `${type_multiplier} / ${paired[type_multiplier]}`
             : type_multiplier;
 
+        const available = AnswerObject.unSelected["N/A"];
+        const placed = Object.values(AnswerObject[type_effectiveness]).flat();
+        const handlePick = event => {
+            const type = event.target.value;
+            const remove = placed.includes(type);
+            dispatchAnswerObject({
+                command: 'MOVE_TYPE',
+                payload: {
+                    typeToMove: type,
+                    effectiveness: remove ? 'unSelected' : type_effectiveness,
+                    multiplier: remove ? 'N/A' : type_multiplier,
+                },
+            });
+        };
+
         return type_effectiveness === "unSelected"
             ? null
             : (
-                <Col xs={12} md={2}>
+                <Col xs={12} md={isMobile ? 12 : 2}>
                     <Container fluid className="dropzone-header">
                         <h5>{type_effectiveness}</h5>
                         <h6>( {displayMult} )</h6>
+                        {isMobile && (
+                            <select
+                                className="zone-type-picker"
+                                disabled={!available.length && !placed.length}
+                                aria-label={`Edit types in ${type_effectiveness}`}
+                                value=""
+                                onChange={handlePick}
+                            >
+                                <option value="" disabled>Choose a type</option>
+                                {available.length > 0 && (
+                                    <optgroup label="Add to zone">
+                                        {available.map(type => <option key={type}>{type}</option>)}
+                                    </optgroup>
+                                )}
+                                {placed.length > 0 && (
+                                    <optgroup label="Remove from zone">
+                                        {placed.map(type => <option key={type}>{type}</option>)}
+                                    </optgroup>
+                                )}
+                            </select>
+                        )}
                     </Container>
                 </Col>
             );
@@ -111,11 +147,11 @@ const DropZone = ({
     const droppables = getDroppables();
     const headerCol = getHeaderCol();
     return (
-        <Container fluid ref={drop} className={zoneClass}>
+        <Container fluid ref={isMobile ? null : drop} className={zoneClass}>
             <Container fluid>
                 <Row className="g-2">
                     {headerCol}
-                    <Col xs={12} md={headerCol ? 10 : 12}>
+                    <Col xs={12} md={headerCol && !isMobile ? 10 : 12}>
                         <Container fluid className={contentClass}>
                             <Row className="g-2">
                                 {droppables}

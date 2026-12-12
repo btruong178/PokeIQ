@@ -23,7 +23,7 @@ import { Container, Row, Col, Button, Form } from "react-bootstrap";
  * @param {Function} props.handleTypeChange - Handler for single type input changes.
  * @param {Function} props.handleTypeChange1 - Handler for first dual type input changes.
  * @param {Function} props.handleTypeChange2 - Handler for second dual type input changes.
- * @param {function(): Promise<void>} props.formHandleSubmit - Loads a round for the selected mode.
+ * @param {function(): void} props.formHandleSubmit - Loads a round for the selected mode.
  * @returns {React.ReactElement} The DamageRelationsForm component.
  */
 
@@ -82,7 +82,7 @@ const DamageRelationsForm = ({
 
             <Row className="toggles-options justify-content-center">
                 <Col xs="auto" className="random-toggle">
-                    <Form.Label>Random Mode:</Form.Label>
+                    <Form.Label htmlFor="random">Random Mode:</Form.Label>
                     <Form.Check
                         type="checkbox"
                         id="random"
@@ -163,7 +163,7 @@ const DamageRelationsForm = ({
                 className="submit-button-container"
                 onClick={formHandleSubmit}
             >
-                Submit
+                Start quiz
             </Button>
         </Container>
     );

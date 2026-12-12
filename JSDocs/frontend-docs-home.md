@@ -1,28 +1,21 @@
-# PokeIQ Frontend Documentation
+# PokeIQ frontend reference
 
-This documentation site covers the React frontend for PokeIQ.
+PokeIQ runs a type-matchup quiz entirely in the browser. The bundled roster and type chart supply the defender and its incoming damage relations.
 
-It includes:
-- Top-level application structure
-- Pages and reusable UI components
-- Quiz-related components and logic
-- Frontend utility modules
+## Follow a round
 
-## Scope
+1. The setup form selects one type, two distinct types, or a random Pokémon. The quiz owns three phases: setup, playing, and revealed.
+2. The board starts with all 18 attacking types in Unselected. Desktop players drag types between zones. At 768px and below, players add and remove types with the zone picker. A placed type’s multiplier can be switched in a dual-type round.
+3. The answer reducer handles individual moves, multiplier changes, bulk moves, and resets. Bulk edits first count the types that would change.
+4. Grading multiplies incoming damage factors for each defending type. Hints report expected counts, misplaced attackers, and incorrect multipliers. Submission scores the current placements and allows another attempt.
+5. Confirming Give up reveals the full key alongside the original score. Starting another round clears the answers.
 
-The frontend is responsible for rendering the PokeIQ user interface, managing client-side routing, and supporting quiz interactions and user flows.
+## Implementation references
 
-## Main Areas
+- [Quiz components](module-DamageRelations-Quiz.html) — setup, review, bulk edits, and answer reveal.
+- [Bundled data and lookups](module-DamageRelations-Logic.html) — selection and type records.
+- [Answer reducer](module-DamageRelations-Reducers.html) and [bulk moves](module-QuizBulkMoves.html) — board structure and updates.
+- [Grading](module-QuizGrading.html) — defensive multipliers, zone feedback, and score.
+- [Drag-and-drop components](module-DamageRelations-ReactDND.html) — desktop and mobile interactions.
 
-- App bootstrapping and routing
-- Page components
-- `apps/web/src/features/damage-relations-quiz/`: quiz components, styles, Storybook examples, selection logic, and drag-and-drop behavior
-- Frontend utilities
-
-## Adding a feature
-
-Keep feature-specific components, styles, and stories together under `apps/web/src/features/<feature-name>/`. Use relative imports within the feature; share utilities or assets only when another feature needs them. Put application setup in `app/`, route-level pages in `pages/`, and reusable UI or hooks in `shared/`. General styles and media live in `styles/` and `assets/`.
-
-## Local development and Storybook
-
-Run `npm run docker:dev -- --build` at the repository root to start the app. The frontend dev server proxies API requests to the backend in Compose; the backend uses DynamoDB Local. Run `npm run storybook` to browse isolated components, or `npm run storybook:build` for the static build. The CheckBackend stories simulate health and do not require a database.
+Run `npm run storybook` from the repository root after installing the web dependencies. Open **PokeIQ / App** for the complete flow, or **Damage Relations Quiz / QuizReview** to explore a partially answered Fire/Flying round. In that example Ground is correctly placed, Rock needs a higher multiplier, and Grass belongs in another zone.
