@@ -44,4 +44,4 @@ If a port is busy, try `POKEIQ_FRONTEND_PORT=3001 POKEIQ_BACKEND_PORT=8081 npm r
 ## Developer docs
 
 - **Storybook:** Run `npm --prefix apps/web ci`, then `npm run storybook`. Open [http://localhost:6006](http://localhost:6006).
-- **JSDoc:** [Frontend JSDoc](http://localhost:3000/jsdocs/frontend/) · [Backend JSDoc](http://localhost:3000/jsdocs/backend/). These open in your browser while the local dev stack is running. If you changed the frontend port, use that port in the URL. To regenerate, run `npm ci`, then `npm run jsdocs`. See the [JSDoc guide](JSDocs/README.md) for layout and commenting conventions.
+- **JSDoc:** Generate the docs with `npm ci` and `npm run jsdocs`, then open them from disk in your default browser with `npm run jsdocs:open`
