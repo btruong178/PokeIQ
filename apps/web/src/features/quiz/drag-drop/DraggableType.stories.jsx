@@ -1,0 +1,81 @@
+/**
+ * @file Demonstrates a draggable Pokémon type within a React DnD provider.
+ * @module storybook/Quiz/React-dnd/Draggable-Types
+ */
+import { pairedMultiplier } from '../logic/quiz-response-reducer.js';
+import DraggableType from "./DraggableType.jsx";
+import { defaultPokemon } from "../logic/quiz-defaults.js";
+import { availableTypes } from "../logic/quiz-data.js";
+import { useArgs } from "storybook/preview-api";
+
+
+import { withDragProvider } from '../../../../.storybook/quiz-examples.jsx';
+
+const meta = {
+    parameters: {
+        docs: { description: { component: 'Click a placed type to return it to Unselected. In dual mode, click its multiplier to switch factors.' } },
+    },
+    decorators: [withDragProvider],
+    title: 'Quiz/React-dnd/DraggableType',
+    component: DraggableType,
+    args: {
+        type: "Fire",
+        multiplier: "x2",
+        TypeMode: "Dual",
+        pokemon: defaultPokemon
+    },
+    argTypes: {
+        type: {
+            control: 'select',
+            options: availableTypes
+        },
+        multiplier: {
+            control: 'select',
+            options: ["x4", "x2", "x1", "x0.5", "x0.25", "x0", "Unselected"],
+            mapping: {
+                "Unselected": "N/A"
+            }
+        },
+        TypeMode: {
+            control: "select",
+            options: ["Single", "Dual"]
+        },
+        pokemon: {
+            control: false,
+            table: { disable: true }
+        },
+        dispatchAnswerObject: {
+            control: false,
+            table: { disable: true }
+        }
+    }
+};
+
+export default meta;
+
+/**
+ * Single draggable type button with representative quiz state.
+ */
+export const Default = {
+    render: (args) => {
+        const [, updateArgs] = useArgs();
+
+        const handleDispatch = ({ command }) => {
+            if (command === "MOVE_TYPE") {
+                updateArgs({ multiplier: "Unselected" });
+                return;
+            }
+            if (args.multiplier === "N/A" || args.multiplier === "x1" || args.multiplier === "x0") {
+                return;
+            }
+            updateArgs(
+                { ...args, multiplier: pairedMultiplier[args.multiplier] }
+            );
+        }
+        return (
+            <div className="sb-smaller-type">
+                <DraggableType {...args} dispatchAnswerObject={handleDispatch} />
+            </div>
+        );
+    }
+};

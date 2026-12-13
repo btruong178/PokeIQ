@@ -1,0 +1,90 @@
+/* Share the same dark fills and saturated outlines across chips, drag previews, and menus. */
+.type-normal {
+    --type-bg: #34393e;
+    --type-border: #929d9f;
+}
+
+.type-fire {
+    --type-bg: #681919;
+    --type-border: #ed4947;
+}
+
+.type-water {
+    --type-bg: #123965;
+    --type-border: #469bff;
+}
+
+.type-electric {
+    --type-bg: #594200;
+    --type-border: #e6b823;
+}
+
+.type-grass {
+    --type-bg: #174914;
+    --type-border: #60bc44;
+}
+
+.type-ice {
+    --type-bg: #104756;
+    --type-border: #55cfe8;
+}
+
+.type-fighting {
+    --type-bg: #652f05;
+    --type-border: #ef872c;
+}
+
+.type-poison {
+    --type-bg: #46205f;
+    --type-border: #b66ce9;
+}
+
+.type-ground {
+    --type-bg: #512d12;
+    --type-border: #c4864d;
+}
+
+.type-flying {
+    --type-bg: #294664;
+    --type-border: #96c5fa;
+}
+
+.type-psychic {
+    --type-bg: #681b3c;
+    --type-border: #ff6c9b;
+}
+
+.type-bug {
+    --type-bg: #404b0b;
+    --type-border: #adbf39;
+}
+
+.type-rock {
+    --type-bg: #48432b;
+    --type-border: #c2b879;
+}
+
+.type-ghost {
+    --type-bg: #402246;
+    --type-border: #b489cd;
+}
+
+.type-dragon {
+    --type-bg: #252e70;
+    --type-border: #828eff;
+}
+
+.type-dark {
+    --type-bg: #2d2029;
+    --type-border: #a87d89;
+}
+
+.type-steel {
+    --type-bg: #28414c;
+    --type-border: #74adc2;
+}
+
+.type-fairy {
+    --type-bg: #60265c;
+    --type-border: #f389ec;
+}

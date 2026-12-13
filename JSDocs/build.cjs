@@ -1,5 +1,5 @@
 /**
- * @file Builds both JSDoc sites in a staging directory before publishing fresh output.
+ * @file Builds the frontend JSDoc site in a staging directory before publishing fresh output.
  */
 const { execFileSync } = require('node:child_process');
 const { existsSync, mkdirSync, mkdtempSync, renameSync, rmSync } = require('node:fs');
@@ -9,8 +9,8 @@ const { join, resolve } = require('node:path');
 const root = resolve(__dirname, '..');
 // Final, published location of the docs.
 const output = join(__dirname, 'generated');
-// Each area has its own jsdoc.<area>.json config and <area>-docs-home.md homepage.
-const areas = ['backend', 'frontend'];
+// The frontend reference uses the same guide developers read in docs/.
+const areas = ['frontend'];
 // Temporary staging folder (inside JSDocs/ so renames stay on the same filesystem).
 // Docs are built here first so a failed build never touches `generated/`.
 const stage = mkdtempSync(join(__dirname, '.jsdoc-build-'));
@@ -25,7 +25,7 @@ try {
         execFileSync(process.execPath, [
             require.resolve('jsdoc/jsdoc.js'),
             '--configure', join(__dirname, `jsdoc.${area}.json`),
-            '--readme', join(__dirname, `${area}-docs-home.md`),
+            '--readme', join(root, 'docs', 'JSDocs-home.md'),
             '--destination', join(stage, area),
         ], { cwd: root, stdio: 'inherit' });
         // JSDoc can exit successfully yet produce nothing; treat a missing homepage as failure.
@@ -34,7 +34,7 @@ try {
         }
     }
 
-    // Phase 2: both builds succeeded, so swap them into `generated/`.
+    // Phase 2: generation succeeded, so swap them into `generated/`.
     // The old version is moved aside as a backup rather than deleted.
     mkdirSync(output, { recursive: true });
     for (const area of areas) {

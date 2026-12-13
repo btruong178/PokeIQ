@@ -1,0 +1,141 @@
+@import '../zone-colors.css';
+
+.dropzone {
+    display: flex;
+    flex-direction: row;
+    justify-content: start;
+    align-items: center;
+    flex: 1 1 auto;
+    height: 100%;
+    width: 100%;
+    padding: 0.5rem;
+}
+
+.dropzone h5 {
+    margin: 0;
+    text-align: center;
+}
+
+.dropzone h6 {
+    color: var(--zone);
+    margin: 0;
+    text-align: center;
+}
+
+.dropzone-header {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: color-mix(in srgb, var(--zone) 13%, #10131b);
+    color: white;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--zone) 55%, transparent);
+    border-radius: 30px;
+    height: 100%;
+    width: 100%;
+}
+
+.dropzone-content {
+    background-color: color-mix(in srgb, var(--zone) 6%, #10131b);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--zone) 25%, transparent);
+    width: 100%;
+    height: 100%;
+    min-height: 100px;
+    flex-wrap: wrap;
+    padding: 20px;
+    border-radius: 30px;
+}
+
+
+
+.unSelected-button-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex: 1 0 auto;
+    height: 100%;
+    width: 100%;
+    min-height: 180px;
+    padding: 10px;
+}
+
+.unSelected-buttons {
+    height: 100%;
+    width: 100%;
+    margin: 1px;
+}
+
+.dropzone-content.can-drop {
+    outline: 1px dashed var(--zone);
+    outline-offset: -2px;
+}
+
+.dropzone-content.hover.can-drop {
+    background-color: color-mix(in srgb, var(--zone) 24%, #10131b);
+    outline: 2px solid var(--zone);
+}
+@media (max-width: 768px) {
+    .dropzone-header {
+        padding: 0.75rem 1rem;
+        gap: 0.25rem;
+    }
+}
+
+.dropzone.picker-zone {
+    height: auto;
+    flex: none;
+    padding: .25rem .5rem;
+}
+
+.picker-zone > .container-fluid { padding: 0; }
+.picker-zone .dropzone-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(10.5rem, 45%);
+    gap: .1rem .4rem;
+    padding: .45rem .6rem;
+    border-radius: 1rem;
+}
+
+.picker-zone h5, .picker-zone h6 {
+    font-size: .95rem;
+    overflow-wrap: anywhere;
+}
+
+.picker-zone .zone-type-picker {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    width: 100%;
+    min-width: 0;
+    padding-left: .6rem;
+    padding-right: 1.8rem;
+    background-position: right .55rem center;
+}
+
+.picker-zone .dropzone-content {
+    height: auto;
+    min-height: 0;
+    padding: .4rem;
+    border-radius: 1rem;
+}
+
+.picker-zone .dropzone-content > .row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr));
+    gap: .4rem;
+    margin: 0;
+}
+
+.picker-zone .dropzone-content > .row > div {
+    width: auto;
+    padding: 0;
+    margin: 0;
+}
+
+.picker-zone .dropzone-content .col-12 { grid-column: 1 / -1; }
+.picker-zone .dropzone-mult-divider { margin: .2rem; }
+
+@media (max-width: 350px) {
+    .picker-zone .dropzone-header { grid-template-columns: 1fr; }
+    .picker-zone .zone-type-picker { grid-area: auto; }
+}

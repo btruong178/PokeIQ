@@ -1,9 +1,0 @@
-# Ignore node_modules
-node_modules
-.git
-.DS_Store
-.env
-.env.*
-coverage
-build
-storybook-static

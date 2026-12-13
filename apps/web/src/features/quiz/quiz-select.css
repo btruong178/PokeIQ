@@ -1,0 +1,72 @@
+@import './type-colors.css';
+
+select.quiz-select {
+    --edge: var(--type-border, var(--zone, var(--accent, #8cdeff)));
+    appearance: none;
+    color-scheme: dark;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: .55rem 2.5rem .55rem 1rem;
+    border: 2px solid var(--edge);
+    border-radius: 1.25rem;
+    background: var(--type-bg, #20283b)
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='m2 2 5 5 5-5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+        right .9rem center / 14px 9px no-repeat;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.type-mode-toggle .quiz-select { --accent: #ffda85; }
+.form-container .quiz-select { min-width: min(12rem, 100%); }
+.quiz-select:enabled:hover { box-shadow: 0 0 0 3px color-mix(in srgb, var(--edge) 24%, transparent); }
+.quiz-select:focus-visible { outline: 3px solid white; outline-offset: 2px; }
+.quiz-select:disabled { opacity: .6; cursor: default; }
+
+.quiz-select optgroup {
+    background: #10131b;
+    color: #72eac0;
+    font-weight: 700;
+}
+
+.quiz-select optgroup[label="Remove from zone"] { color: #ff999c; }
+
+.quiz-select option {
+    background: #20283b;
+    color: white;
+    font-weight: 600;
+}
+
+.quiz-select option[class^="type-"] { background: var(--type-bg); }
+.quiz-select option:disabled { color: #bdc6da; }
+
+/* Keep native selection and keyboard handling when custom picker styling is unavailable. */
+@supports (appearance: base-select) {
+    select.quiz-select, .quiz-select::picker(select) { appearance: base-select; }
+    .quiz-select::picker-icon { display: none; }
+
+    .quiz-select::picker(select) {
+        margin-block: .35rem;
+        padding: .35rem;
+        max-height: min(50dvh, 22rem);
+        overflow-y: auto;
+        background: #10131b;
+        border: 1px solid var(--edge);
+        border-radius: 1rem;
+        box-shadow: 0 .75rem 2rem #0008;
+    }
+
+    .quiz-select option {
+        min-height: 44px;
+        padding: .45rem .75rem;
+        margin-block: .2rem;
+        border-radius: .75rem;
+        border-inline-start: 4px solid var(--type-border, var(--edge));
+    }
+
+    .quiz-select option:checked { box-shadow: inset 0 0 0 2px var(--edge); }
+    .quiz-select option:is(:hover, :focus-visible) { outline: 2px solid white; outline-offset: -2px; }
+    .quiz-select optgroup + optgroup { margin-top: .65rem; border-top: 1px solid #ffffff40; }
+}

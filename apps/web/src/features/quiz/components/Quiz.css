@@ -1,0 +1,135 @@
+.quiz-container {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: start;
+    width: 100%;
+}
+
+.type-effectiveness-zones-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    flex: 1 0 auto;
+    background-color: #10131b;
+    border-bottom: 1px solid #384052;
+}
+@media (width > 768px) {
+    .quiz-container {
+        min-height: 100vh;
+        min-height: 100dvh;
+    }
+
+    .type-effectiveness-zones-container {
+        display: grid;
+        align-items: stretch;
+        justify-content: stretch;
+    }
+
+    .type-effectiveness-zones-container .dropzone {
+        height: auto;
+        align-items: stretch;
+    }
+
+    .dropzone > .container-fluid {
+        display: grid;
+    }
+
+    .dropzone .dropzone-content {
+        min-height: 0;
+        padding: clamp(0.5rem, 1.5vh, 1.25rem);
+    }
+
+    .quiz-info-buttons {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+@media (768px < width < 992px) {
+    .unSelected-buttons > .row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr));
+        gap: 0.25rem;
+        margin: 0;
+    }
+
+    .unSelected-buttons > .row > div {
+        width: auto;
+        margin: 0;
+        padding: 0;
+    }
+
+    .unSelected-buttons .draggable-type {
+        margin: 0;
+        padding: 0.375rem 0.25rem;
+    }
+
+    .dropzone-header {
+        padding-inline: 0.25rem;
+    }
+
+    .dropzone-header h5 {
+        font-size: 1rem;
+    }
+}
+
+.quiz-review-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.625rem;
+    width: 100%;
+    padding: 0.5rem;
+    background: #1b202c;
+}
+
+.quiz-review-actions button {
+    min-height: 44px;
+    border-radius: 2rem;
+    padding-inline: 1.25rem;
+}
+
+@media (768px < width < 992px) and (max-height: 600px) {
+    .dropzone:not(.picker-zone) > .container-fluid > .row > :first-child {
+        width: 25%;
+    }
+
+    .dropzone:not(.picker-zone) > .container-fluid > .row > :last-child {
+        width: 75%;
+    }
+
+    .type-effectiveness-zones-container .dropzone {
+        padding-block: 0.25rem;
+    }
+}
+
+.quiz-review-actions .btn-hint,
+.quiz-review-actions .btn-give-up {
+    font-weight: 600;
+}
+
+.quiz-review-actions .btn-hint:focus-visible,
+.quiz-review-actions .btn-give-up:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+.type-effectiveness-zones-container:has(.picker-zone) {
+    display: flex;
+    justify-content: flex-start;
+    flex: 0 0 auto;
+    padding-block: .25rem;
+}
+
+@media (max-width: 520px) {
+    .quiz-review-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .4rem;
+    }
+    .quiz-review-actions button { padding-inline: .25rem; }
+}

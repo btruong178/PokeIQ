@@ -1,11 +1,10 @@
 /**
- * @file Applies shared styles, routing, and display defaults to stories.
+ * @file Applies shared styles and display defaults to stories.
  * @module StorybookPreview
  */
 import 'bootswatch/dist/darkly/bootstrap.min.css';
 import 'app/App.css';
 import 'styles/storybook-overrides.css';
-import { MemoryRouter } from 'react-router-dom';
 /** @type { import('@storybook/react-vite').Preview } */
 const preview = {
   tags: ['autodocs'],
@@ -20,17 +19,6 @@ const preview = {
   },
 };
 
-/**
- * Provides browser-like routing for stories without changing the URL.
- */
-export const decorators = [
-  (Story) => (
-    <MemoryRouter>
-      <main>
-        <Story />
-      </main>
-    </MemoryRouter>
-  ),
-];
+export const decorators = [(Story, context) => context.title === 'PokeIQ/App' ? <Story /> : <main><Story /></main>];
 
 export default preview;
