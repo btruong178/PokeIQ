@@ -1,6 +1,7 @@
 /** Render every story with its decorators and run its interaction assertions. */
 import { composeStories, setProjectAnnotations } from '@storybook/react-vite';
 import { afterEach, expect, test, vi } from 'vitest';
+import { MOBILE_QUERY } from './shared/hooks/use-is-mobile.js';
 import * as preview from '../.storybook/preview.jsx';
 
 setProjectAnnotations(preview);
@@ -13,7 +14,7 @@ for (const [file, stories] of Object.entries(modules)) {
             // jsdom has no media queries. Mirror the viewport used by the mobile stories.
             const mobile = stories[name].globals?.viewport?.value === 'mobile1';
             vi.stubGlobal('matchMedia', query => ({
-                matches: mobile && query === '(max-width: 768px)',
+                matches: mobile && query === MOBILE_QUERY,
                 addEventListener() {},
                 removeEventListener() {},
             }));

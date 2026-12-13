@@ -86,3 +86,27 @@
     inset: 0;
     border-radius: 30px;
 }
+
+/* Reserve actual layout space for the multiplier, even at 0.25×. */
+.picker-zone .draggable-type {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .2rem;
+    margin: 0;
+    padding: .125rem .15rem .125rem .4rem;
+    font-size: .875rem;
+    text-align: center;
+    overflow-wrap: anywhere;
+    cursor: default;
+    touch-action: pan-y pinch-zoom;
+}
+
+.picker-zone .draggable-type button {
+    position: static;
+    transform: none;
+    min-width: 44px;
+    min-height: 44px;
+    font-size: .8125rem;
+    padding-inline: .3rem;
+}

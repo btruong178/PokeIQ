@@ -14,7 +14,7 @@ import React from 'react';
  * @memberof module:QuizDragDrop
  * @description
  * DropZone is a React component that represents a drop target for draggable Pokémon types in the quiz.
- * Above 768px, dropping a type moves it to the primary multiplier. At 768px and below, the zone picker adds or removes types while placed chips allow scrolling.
+ * Desktop drops use the primary multiplier. Small screens and touch-first devices use a picker to add or remove types.
  * @param {Object} props - The component's properties
  * @param {string} props.type_effectiveness - The effectiveness category of the type
  * @param {string} props.type_multiplier - The multiplier for the type effectiveness
@@ -50,7 +50,7 @@ const DropZone = ({
     const zoneClass =
         type_effectiveness === "unSelected"
             ? `unSelected-button-container ${isOver ? "hover" : ""} ${canDrop ? "can-drop" : ""}`
-            : "dropzone";
+            : isMobile ? "dropzone picker-zone" : "dropzone";
     const contentClass =
         type_effectiveness === "unSelected"
             ? "unSelected-buttons"
@@ -137,20 +137,20 @@ const DropZone = ({
                 </Col>
             );
     };
-    const droppables = getDroppables();
+    const showTypes = !isMobile || Object.values(AnswerObject[type_effectiveness]).some(types => types.length);
     const headerCol = getHeaderCol();
     return (
         <Container fluid ref={isMobile ? null : drop} className={zoneClass} data-zone={type_effectiveness}>
             <Container fluid>
                 <Row className="g-2">
                     {headerCol}
-                    <Col xs={12} md={headerCol && !isMobile ? 10 : 12}>
-                        <Container fluid className={contentClass}>
-                            <Row className="g-2">
-                                {droppables}
-                            </Row>
-                        </Container>
-                    </Col>
+                    {showTypes && (
+                        <Col xs={12} md={headerCol && !isMobile ? 10 : 12}>
+                            <Container fluid className={contentClass}>
+                                <Row className="g-2">{getDroppables()}</Row>
+                            </Container>
+                        </Col>
+                    )}
                 </Row>
             </Container>
         </Container>

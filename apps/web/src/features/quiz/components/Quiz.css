@@ -94,11 +94,11 @@
 }
 
 @media (768px < width < 992px) and (max-height: 600px) {
-    .dropzone > .container-fluid > .row > :first-child {
+    .dropzone:not(.picker-zone) > .container-fluid > .row > :first-child {
         width: 25%;
     }
 
-    .dropzone > .container-fluid > .row > :last-child {
+    .dropzone:not(.picker-zone) > .container-fluid > .row > :last-child {
         width: 75%;
     }
 
@@ -116,4 +116,20 @@
 .quiz-review-actions .btn-give-up:focus-visible {
     outline: 2px solid white;
     outline-offset: 3px;
+}
+
+.type-effectiveness-zones-container:has(.picker-zone) {
+    display: flex;
+    justify-content: flex-start;
+    flex: 0 0 auto;
+    padding-block: .25rem;
+}
+
+@media (max-width: 520px) {
+    .quiz-review-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .4rem;
+    }
+    .quiz-review-actions button { padding-inline: .25rem; }
 }

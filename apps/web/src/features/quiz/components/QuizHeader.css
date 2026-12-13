@@ -157,3 +157,26 @@
 .quiz-info button:active {
     transform: scale(0.95);
 }
+.picker-header .quiz-info {
+    margin: .4rem;
+    padding: .5rem;
+    gap: .3rem;
+}
+
+.picker-header .quiz-info h2 { font-size: 1rem; }
+.picker-header .selection-defender { padding-block: .3rem; }
+.picker-header .quiz-info button {
+    min-height: 44px;
+    padding: .35rem .65rem;
+    margin: .125rem;
+    font-size: .875rem;
+}
+
+@media (min-width: 600px) {
+    .picker-header .quiz-info {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+    }
+    .picker-header .selection-defender { border: 0; }
+}

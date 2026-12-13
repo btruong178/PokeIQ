@@ -1,14 +1,14 @@
 /**
- * @file Tracks whether the window is at or below the mobile breakpoint.
+ * @file Selects picker controls for small screens and touch-first devices.
  */
 import { useState, useEffect } from 'react';
 
-/** Media query matching the layout's mobile breakpoint. */
-const MOBILE_QUERY = '(max-width: 768px)';
+/** Keep phone controls in landscape, including when browser chrome reduces height. */
+export const MOBILE_QUERY = '(max-width: 768px), (pointer: coarse), (max-width: 960px) and (max-height: 500px)';
 
 /**
- * Tracks whether the viewport is 768px wide or narrower using a media-query listener.
- * @returns {boolean} Whether the viewport is within the mobile breakpoint.
+ * Updates quiz controls as viewport size or primary input changes.
+ * @returns {boolean} Whether to use the zone picker instead of dragging.
  */
 function useIsMobile() {
     const [isMobile, setIsMobile] = useState(

@@ -50,6 +50,11 @@ function Quiz() {
         setShowModal(false);
         setModalMessage("");
     };
+    // New screens start at the top. Preserve scroll during moves and dialog reviews.
+    const showPhase = next => {
+        setPhase(next);
+        if (window.scrollY || window.scrollX) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    };
     const formHandleSubmit = () => {
         try {
             if (TypeMode === "Single") {
@@ -65,7 +70,7 @@ function Quiz() {
                 if (!random) throw new Error("Random Pokémon only when ‘Random’ is selected.");
                 setPokemon(getRandomPokemon());
             }
-            setPhase("playing");
+            showPhase("playing");
         } catch (error) {
             showErrorModal(error.message);
         }
@@ -77,7 +82,7 @@ function Quiz() {
 
     const returnToSetup = () => {
         dispatchAnswerObject({ command: "RESET" });
-        setPhase("setup");
+        showPhase("setup");
     };
 
     if (phase === "revealed") {
@@ -124,7 +129,7 @@ function Quiz() {
                         />
                     </div>
                     <QuizReview defenderTypes={defenderTypes} board={AnswerObject} dispatch={dispatchAnswerObject}
-                        onReveal={() => setPhase("revealed")} />
+                        onReveal={() => showPhase("revealed")} />
                 </>
             )}
 

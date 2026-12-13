@@ -137,6 +137,17 @@
     .welcome-guide p { font-size: .94rem; }
 }
 
+@media (max-width: 350px) and (max-height: 600px) {
+    .form-container .dual-type-select > div {
+        display: grid;
+        grid-template-columns: 5rem minmax(0, 1fr);
+        align-items: center;
+        gap: .4rem;
+    }
+    .form-container .dual-type-select .form-label { margin: 0; }
+    .form-container .quiz-select { padding-inline: .5rem 1.75rem; background-position: right .5rem center; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
     .form-container > * { animation: welcome-in .32s ease-out; }
     .form-container .submit-button-container { transition: transform .15s, background-color .15s; }
@@ -147,4 +158,22 @@
 @keyframes welcome-in {
     from { opacity: 0; transform: translateY(6px); }
     to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px), (max-height: 600px) {
+    .form-container.background { padding-block: 1rem; gap: .8rem; }
+    .form-header h1 { margin-bottom: .3rem; font-size: 2.6rem; }
+    .welcome-guide p { padding-block: .55rem; }
+    .toggles-options, .dual-type-select { row-gap: .55rem; }
+    .toggles-options .form-label { margin-bottom: .15rem; }
+    .form-container .submit-button-container { padding-block: .55rem; }
+}
+
+@media (max-height: 700px) and (max-width: 480px) {
+    .form-container.background { padding-block: .75rem; gap: .6rem; }
+    .form-header h1 { font-size: 2.15rem; }
+    .form-header p { font-size: 1rem; }
+    .form-header em { display: none; }
+    .welcome-guide p { padding-block: .4rem; font-size: .875rem; }
+    .toggles-options .form-label { font-size: .9rem; }
 }

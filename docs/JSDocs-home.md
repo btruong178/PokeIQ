@@ -28,7 +28,7 @@ In the generated site's **Modules** list, start with the part of the quiz you wa
 ## Follow a round
 
 1. The setup form selects one type, two distinct types, or a random Pokémon. The quiz owns three phases: setup, playing, and revealed.
-2. The board starts with all 18 attacking types in Unselected. Desktop players drag types between zones. At 768px and below, players add and remove types with the zone picker. A placed type’s multiplier can be switched in a dual-type round.
+2. The board starts with all 18 attacking types in Unselected. Desktop players drag types between zones. On narrow screens, landscape phones, and touch-first devices, players add and remove types with the zone picker. A placed type’s multiplier can be switched in a dual-type round.
 3. The answer reducer handles individual moves, multiplier changes, bulk moves, and resets. Bulk edits first count the types that would change.
 4. Grading multiplies incoming damage factors for each defending type. Hints report expected counts, misplaced attackers, and incorrect multipliers. Submission scores the current placements and allows another attempt.
 5. Confirming Give up reveals the full key alongside the original score. Starting another round clears the answers.

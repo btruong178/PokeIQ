@@ -50,7 +50,7 @@ const QuizHeader = ({
     });
 
     return (
-        <div className="quiz-header-container">
+        <div className={isMobile ? "quiz-header-container picker-header" : "quiz-header-container"}>
             <Container fluid>
                 <Row className="justify-content-center">
                     <Col xs={12} md={isMobile ? 12 : 4}>
