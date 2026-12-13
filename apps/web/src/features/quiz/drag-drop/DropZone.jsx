@@ -1,6 +1,7 @@
 /**
  * @file DropZone component for the quiz.
  */
+import { pairedMultiplier } from '../logic/quiz-response-reducer.js';
 import { useDrop } from 'react-dnd';
 import DraggableType from './DraggableType.jsx';
 import { styleLookup } from './type-styles.js';
@@ -40,19 +41,12 @@ const DropZone = ({
                 command: 'MOVE_TYPE',
                 payload: { typeToMove: type, effectiveness: type_effectiveness, multiplier: type_multiplier }
             })
-            console.log("Updated AnswerObject: ", AnswerObject);
         },
         collect: monitor => ({
             isOver: monitor.isOver(),
             canDrop: monitor.canDrop()
         })
     }));
-    const paired = {
-        "x0.5": "x0.25",
-        "x0.25": "x0.5",
-        "x2": "x4",
-        "x4": "x2"
-    };
     const zoneClass =
         type_effectiveness === "unSelected"
             ? `unSelected-button-container ${isOver ? "hover" : ""} ${canDrop ? "can-drop" : ""}`
@@ -74,9 +68,7 @@ const DropZone = ({
                             dispatchAnswerObject={dispatchAnswerObject}
                             TypeMode={TypeMode}
                             pokemon={pokemon}
-                        >
-                            {type}
-                        </DraggableType>
+                        />
                     </Col>
 
                     {((mult === 'x0.5' && target['x0.25']?.length > 0 && idx === arr.length - 1) ||
@@ -94,10 +86,9 @@ const DropZone = ({
     }
     // Gets text and multiplier to display in the header of the dropzone based on the current type mode and effectiveness
     const getHeaderCol = () => {
-        const displayMult = (TypeMode === "Dual" && paired[type_multiplier] ||
-            TypeMode === "Pokemon" && pokemon.type.length > 1 && paired[type_multiplier])
-            ? `${type_multiplier} / ${paired[type_multiplier]}`
-            : type_multiplier;
+        const dual = TypeMode === 'Dual' || (TypeMode === 'Pokemon' && pokemon.type.length > 1);
+        const alternate = pairedMultiplier[type_multiplier];
+        const displayMult = dual && alternate ? `${type_multiplier} / ${alternate}` : type_multiplier;
 
         const available = AnswerObject.unSelected["N/A"];
         const placed = Object.values(AnswerObject[type_effectiveness]).flat();

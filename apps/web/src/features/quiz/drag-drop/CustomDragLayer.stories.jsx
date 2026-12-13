@@ -3,7 +3,7 @@ import CustomDragLayer from './CustomDragLayer.jsx';
 
 import { BoardExample, withDragProvider } from '../../../../.storybook/quiz-examples.jsx';
 
-export default {
+const meta = {
     parameters: {
         docs: { description: { component: 'Drag a type between zones on desktop to see the custom cursor preview.' } },
     },
@@ -11,5 +11,7 @@ export default {
     component: CustomDragLayer,
     decorators: [withDragProvider],
 };
+
+export default meta;
 
 export const PartialRound = { render: () => <BoardExample><CustomDragLayer /></BoardExample> };

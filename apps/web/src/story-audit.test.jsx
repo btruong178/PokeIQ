@@ -19,7 +19,7 @@ for (const [file, stories] of Object.entries(modules)) {
             }));
             await Story.run();
             expect(document.body).not.toBeEmptyDOMElement();
-            if (mobile) expect(document.querySelector('.zone-type-picker')).toBeInTheDocument();
+            expect(Boolean(document.querySelector('.zone-type-picker'))).toBe(mobile);
         });
     }
 }

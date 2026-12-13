@@ -3,7 +3,7 @@ import UnselectedZone from './UnselectedZone.jsx';
 
 import { BoardExample, withDragProvider } from '../../../../.storybook/quiz-examples.jsx';
 
-export default {
+const meta = {
     parameters: {
         docs: { description: { component: 'Drag an unassigned attack into a zone or click a placed attack to return it to this list.' } },
     },
@@ -11,5 +11,7 @@ export default {
     component: UnselectedZone,
     decorators: [withDragProvider],
 };
+
+export default meta;
 
 export const PartialRound = { render: () => <BoardExample /> };

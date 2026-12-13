@@ -4,13 +4,15 @@ import BulkActions from './BulkActions.jsx';
 import { useExampleBoard } from '../../../../.storybook/quiz-examples.jsx';
 import { useState } from 'react';
 
-export default {
+const meta = {
     parameters: {
         docs: { description: { component: 'Choose a source and destination to preview how many types will move. Dual rounds also allow alternate multipliers.' } },
     },
     title: 'Quiz/BulkActions',
     component: BulkActions,
 };
+
+export default meta;
 
 function BulkExample({ dual }) {
     const [board, dispatch] = useExampleBoard();

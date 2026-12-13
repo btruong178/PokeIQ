@@ -3,13 +3,15 @@ import { expect, within } from 'storybook/test';
 import HowToPlayModal from './HowToPlayModal.jsx';
 import { useState } from 'react';
 
-export default {
+const meta = {
     parameters: {
         docs: { description: { component: 'Open the instructions and dismiss them to return to the round.' } },
     },
     title: 'Quiz/HowToPlayModal',
     component: HowToPlayModal,
 };
+
+export default meta;
 
 function InstructionsExample() {
     const [open, setOpen] = useState(false);

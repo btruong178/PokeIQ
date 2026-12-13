@@ -57,64 +57,41 @@ import { defaultResponseState } from "./quiz-defaults.js";
  * });
  */
 export const userResponseReducer = (state, action) => {
-
-    const masterOrder = availableTypes;
-
-    function removeTypeFromObject(object, type) {
-        for (const [effectiveness, multObj] of Object.entries(object)) {
-            for (const [multiplier, array] of Object.entries(multObj)) {
-                if (array.includes(type)) {
-                    object[effectiveness][multiplier] = array.filter(t => t !== type);
-                    break;
-                }
-            }
-        }
-        return object;
-    }
-
     switch (action.command) {
         case 'BULK_MOVE':
             return bulkMove(state, action.payload);
-        case 'MOVE_TYPE':
-            const { typeToMove, effectiveness, multiplier } = action.payload;
-            const newState = JSON.parse(JSON.stringify(state));
-            // Remove from current location
-            removeTypeFromObject(newState, typeToMove);
-            const base = newState[effectiveness][multiplier];
-            // Add to new location
-            const unSorted = [...base, typeToMove];
-            // Sort according to master order
-            const sorted = [...unSorted].sort((a, b) => {
-                const indexA = masterOrder.indexOf(a);
-                const indexB = masterOrder.indexOf(b);
-                return indexA - indexB;
-            });
-            newState[effectiveness][multiplier] = sorted;
-            return newState;
         case 'RESET':
-            console.log("Resetting answer object to default state.");
-            return JSON.parse(JSON.stringify(defaultResponseState));
-        case 'SWITCH_MULTIPLIER':
-            const { type: typeToSwitch, multiplier: currentMultiplier } = action.payload;
-            const swapObject = {
-                "x0.5": "x0.25",
-                "x0.25": "x0.5",
-                "x2": "x4",
-                "x4": "x2"
-            };
-            if (Object.keys(swapObject).includes(currentMultiplier)) {
-                const newState = JSON.parse(JSON.stringify(state));;
-                const newMultiplier = swapObject[currentMultiplier];
-                removeTypeFromObject(newState, typeToSwitch);
-                if (currentMultiplier === "x0.5" || currentMultiplier === "x0.25") {
-                    newState["Resistant-To"][newMultiplier].push(typeToSwitch);
-                } else if (currentMultiplier === "x2" || currentMultiplier === "x4") {
-                    newState["Weak-To"][newMultiplier].push(typeToSwitch);
-                }
-                return newState;
-            }
-            return state;
+            return defaultResponseState;
+        case 'MOVE_TYPE': {
+            const { typeToMove, effectiveness, multiplier } = action.payload;
+            return moveType(state, typeToMove, effectiveness, multiplier);
+        }
+        case 'SWITCH_MULTIPLIER': {
+            const { type, multiplier } = action.payload;
+            const next = pairedMultiplier[multiplier];
+            if (!next) return state;
+            const zone = Object.hasOwn(state['Weak-To'], next) ? 'Weak-To' : 'Resistant-To';
+            return moveType(state, type, zone, next);
+        }
         default:
             return state;
     }
+};
+
+/** Alternate factors for dual defenders, keyed by the currently displayed factor. */
+export const pairedMultiplier = { 'x0.5': 'x0.25', 'x0.25': 'x0.5', x2: 'x4', x4: 'x2' };
+
+/** Move one type without mutating previous answers or the initial board. */
+function moveType(state, type, zone, multiplier) {
+    const next = structuredClone(state);
+    for (const buckets of Object.values(next)) {
+        for (const types of Object.values(buckets)) {
+            const index = types.indexOf(type);
+            if (index !== -1) types.splice(index, 1);
+        }
+    }
+    const destination = next[zone][multiplier];
+    destination.push(type);
+    destination.sort((a, b) => availableTypes.indexOf(a) - availableTypes.indexOf(b));
+    return next;
 }

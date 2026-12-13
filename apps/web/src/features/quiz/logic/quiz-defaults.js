@@ -35,8 +35,7 @@ const defaultResponseState = {
 const defaultPokemon = {
     id: null,
     name: "",
-    type: [],
-    dmg_data: {}
+    type: []
 };
 
 export { defaultResponseState, defaultPokemon };

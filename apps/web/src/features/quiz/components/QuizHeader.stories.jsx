@@ -11,7 +11,7 @@ import { availableTypes, getRandomPokemon, getRandomSingleType, getRandomDualTyp
 
 import { withDragProvider, charizard, examples } from '../../../../.storybook/quiz-examples.jsx';
 
-export default {
+const meta = {
     parameters: {
         docs: { description: { component: 'Change the defender in Controls or randomize a new selection. Re-select logs an action.' } },
     },
@@ -72,12 +72,14 @@ export default {
         dispatchAnswerObject: action('Board update'),
     },
 };
+
+export default meta;
 /**
  * Quiz header with editable settings for the selected quiz mode.
  */
 export const Single = {
     render: (args) => {
-        const [_, updateArgs] = useArgs();
+        const [, updateArgs] = useArgs();
 
         const handleRandomize = () => {
             action('Randomize')({ Action: 'Re-initializes quiz with random selections' });

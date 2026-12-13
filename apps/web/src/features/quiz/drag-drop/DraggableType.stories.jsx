@@ -2,6 +2,7 @@
  * @file Demonstrates a draggable Pokémon type within a React DnD provider.
  * @module storybook/Quiz/React-dnd/Draggable-Types
  */
+import { pairedMultiplier } from '../logic/quiz-response-reducer.js';
 import DraggableType from "./DraggableType.jsx";
 import { defaultPokemon } from "../logic/quiz-defaults.js";
 import { availableTypes } from "../logic/quiz-data.js";
@@ -10,7 +11,7 @@ import { useArgs } from "storybook/preview-api";
 
 import { withDragProvider } from '../../../../.storybook/quiz-examples.jsx';
 
-export default {
+const meta = {
     parameters: {
         docs: { description: { component: 'Click a placed type to return it to Unselected. In dual mode, click its multiplier to switch factors.' } },
     },
@@ -50,18 +51,14 @@ export default {
     }
 };
 
+export default meta;
+
 /**
  * Single draggable type button with representative quiz state.
  */
 export const Default = {
     render: (args) => {
-        const [_, updateArgs] = useArgs();
-        const multiplierMapping = {
-            "x2": "x4",
-            "x4": "x2",
-            "x0.5": "x0.25",
-            "x0.25": "x0.5",
-        }
+        const [, updateArgs] = useArgs();
 
         const handleDispatch = ({ command }) => {
             if (command === "MOVE_TYPE") {
@@ -72,7 +69,7 @@ export const Default = {
                 return;
             }
             updateArgs(
-                { ...args, multiplier: multiplierMapping[args.multiplier] }
+                { ...args, multiplier: pairedMultiplier[args.multiplier] }
             );
         }
         return (

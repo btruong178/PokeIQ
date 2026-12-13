@@ -2,7 +2,6 @@
  * @file QuizForm component for the quiz.
  */
 
-import { useEffect } from "react";
 import { availableTypes } from "../logic/quiz-data.js";
 import { styleLookup } from "../drag-drop/type-styles.js";
 import "../quiz-select.css";
@@ -31,9 +30,9 @@ const typeOptions = (
  * @param {string} props.selectedDualType2 - The currently selected second dual Pokémon type.
  * @param {function(boolean): void} props.setRandom - Toggles random selection.
  * @param {function(string): void} props.setTypeMode - Changes the quiz mode.
- * @param {Function} props.handleTypeChange - Handler for single type input changes.
- * @param {Function} props.handleTypeChange1 - Handler for first dual type input changes.
- * @param {Function} props.handleTypeChange2 - Handler for second dual type input changes.
+ * @param {function(string): void} props.handleTypeChange - Handler for single type input changes.
+ * @param {function(string): void} props.handleTypeChange1 - Handler for first dual type input changes.
+ * @param {function(string): void} props.handleTypeChange2 - Handler for second dual type input changes.
  * @param {function(): void} props.formHandleSubmit - Loads a round for the selected mode.
  * @returns {React.ReactElement} The QuizForm component.
  */
@@ -51,25 +50,19 @@ const QuizForm = ({
     handleTypeChange2,
     formHandleSubmit,
 }) => {
-    useEffect(() => {
-        if (random) {
-            handleTypeChange({ target: { value: "" } });
-            handleTypeChange1({ target: { value: "" } });
-            handleTypeChange2({ target: { value: "" } });
-        }
-        if (!random && TypeMode === "Pokemon") {
-            setTypeMode("Single");
-            handleTypeChange({ target: { value: "" } });
-        }
-    }, [random]);
-    useEffect(() => {
-        if (TypeMode === "Single") {
-            handleTypeChange1({ target: { value: "" } });
-            handleTypeChange2({ target: { value: "" } });
-        } else if (TypeMode === "Dual") {
-            handleTypeChange({ target: { value: "" } });
-        }
-    }, [TypeMode]);
+    // A mode change invalidates previous manual selections.
+    function resetTypes() {
+        handleTypeChange('');
+        handleTypeChange1('');
+        handleTypeChange2('');
+    }
+
+    function toggleRandom() {
+        resetTypes();
+        if (random && TypeMode === 'Pokemon') setTypeMode('Single');
+        setRandom(!random);
+    }
+
     return (
         <Container fluid className="form-container background">
             <header className="form-header">
@@ -100,7 +93,7 @@ const QuizForm = ({
                         role="switch"
                         id="random"
                         checked={random}
-                        onChange={() => setRandom(!random)}
+                        onChange={toggleRandom}
                     />
                 </div>
 
@@ -110,7 +103,7 @@ const QuizForm = ({
                         <Form.Select
                             className="quiz-select"
                             value={TypeMode}
-                            onChange={(e) => setTypeMode(e.target.value)}
+                            onChange={event => { resetTypes(); setTypeMode(event.target.value); }}
                         >
                             <option value="Single">Single</option>
                             <option value="Dual">Dual</option>
@@ -126,7 +119,7 @@ const QuizForm = ({
                             <Form.Select
                                 className={`quiz-select ${styleLookup[selectedSingleType] ?? ""}`}
                                 value={selectedSingleType}
-                                onChange={handleTypeChange}
+                                onChange={event => handleTypeChange(event.target.value)}
                             >
                                 {typeOptions}
                             </Form.Select>
@@ -141,7 +134,7 @@ const QuizForm = ({
                             <Form.Select
                                 className={`quiz-select ${styleLookup[selectedDualType1] ?? ""}`}
                                 value={selectedDualType1}
-                                onChange={handleTypeChange1}
+                                onChange={event => handleTypeChange1(event.target.value)}
                             >
                                 {typeOptions}
                             </Form.Select>
@@ -152,7 +145,7 @@ const QuizForm = ({
                             <Form.Select
                                 className={`quiz-select ${styleLookup[selectedDualType2] ?? ""}`}
                                 value={selectedDualType2}
-                                onChange={handleTypeChange2}
+                                onChange={event => handleTypeChange2(event.target.value)}
                             >
                                 {typeOptions}
                             </Form.Select>

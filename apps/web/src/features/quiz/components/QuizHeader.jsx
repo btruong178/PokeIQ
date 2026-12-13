@@ -2,6 +2,7 @@
  * @file QuizHeader component for the quiz.
  */
 
+import { getDefenderTypes } from '../logic/quiz-data.js';
 import '../type-colors.css';
 import './QuizHeader.css';
 import { styleLookup } from '../drag-drop/type-styles.js';
@@ -44,11 +45,9 @@ const QuizHeader = ({
 }) => {
     const [ShowHowToPlayModal, setShowHowToPlayModal] = useState(false);
     const isMobile = useIsMobile();
-    const defenderTypes = {
-        Single: [selectedSingleType],
-        Dual: [selectedDualType1, selectedDualType2],
-        Pokemon: pokemon.type,
-    }[TypeMode];
+    const defenderTypes = getDefenderTypes({
+        TypeMode, selectedSingleType, selectedDualType1, selectedDualType2, pokemon,
+    });
 
     return (
         <div className="quiz-header-container">
@@ -72,7 +71,7 @@ const QuizHeader = ({
                                     <Button
                                         variant='none'
                                         className='randomize-button'
-                                        onClick={() => { dispatchAnswerObject({ command: "RESET" }); formHandleSubmit(); console.log("isMobile: ", isMobile); }}
+                                        onClick={() => { dispatchAnswerObject({ command: "RESET" }); formHandleSubmit(); }}
                                     >
                                         Randomize Again
                                     </Button>

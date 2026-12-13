@@ -117,22 +117,3 @@
     outline: 2px solid white;
     outline-offset: 3px;
 }
-
-.answer-key {
-    width: min(100%, 42rem);
-    margin-inline: auto;
-    padding: clamp(1rem, 4vw, 2.5rem);
-}
-
-.answer-key-zone {
-    padding-block: 0.75rem;
-    border-block-start: 1px solid #565656;
-}
-
-.answer-key-zone dt {
-    color: #ffebc4;
-}
-
-.answer-key-zone dd {
-    margin: 0.25rem 0 0;
-}

@@ -3,7 +3,7 @@ import TypeEffectivenessZones from './TypeEffectivenessZones.jsx';
 
 import { BoardExample, withDragProvider, mobileViewport } from '../../../../.storybook/quiz-examples.jsx';
 
-export default {
+const meta = {
     parameters: {
         docs: { description: { component: 'Move attacking types between zones by dragging on desktop or choosing a type on mobile.' } },
     },
@@ -11,6 +11,8 @@ export default {
     component: TypeEffectivenessZones,
     decorators: [withDragProvider],
 };
+
+export default meta;
 
 export const PartialRound = { render: () => <BoardExample /> };
 export const MobilePicker = { ...PartialRound, globals: mobileViewport };

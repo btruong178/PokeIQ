@@ -6,7 +6,7 @@ import { useState } from 'react';
 import { action } from 'storybook/actions';
 import Form from './QuizForm.jsx';
 
-export default {
+const meta = {
     parameters: {
         docs: { description: { component: 'Choose a defender or enable random mode to include Pokémon. Start quiz logs the selection in Actions.' } },
     },
@@ -14,6 +14,8 @@ export default {
     component: Form,
     render: args => <FormExample key={JSON.stringify([args.random, args.TypeMode])} {...args} />,
 };
+
+export default meta;
 
 /** Keep selections interactive after loading a particular setup preset. */
 function FormExample({ random: initialRandom = false, TypeMode: initialMode = 'Single' }) {
@@ -33,9 +35,9 @@ function FormExample({ random: initialRandom = false, TypeMode: initialMode = 'S
                 selectedDualType2={selectedDualType2}
                 setRandom={setRandom}
                 setTypeMode={setTypeMode}
-                handleTypeChange={(e) => setSelectedSingleType(e.target.value)}
-                handleTypeChange1={(e) => setSelectedDualType1(e.target.value)}
-                handleTypeChange2={(e) => setSelectedDualType2(e.target.value)}
+                handleTypeChange={setSelectedSingleType}
+                handleTypeChange1={setSelectedDualType1}
+                handleTypeChange2={setSelectedDualType2}
                 formHandleSubmit={() => action('formHandleSubmit')({
                     random,
                     TypeMode,

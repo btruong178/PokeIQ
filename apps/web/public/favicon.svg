@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-label="PokeIQ">
+  <rect width="64" height="64" rx="15" fill="#101521"/>
+  <path fill="#ffda85" d="M9 15h14v6h-4v22h4v6H9v-6h4V21H9z"/>
+  <g fill="none" stroke="#72eac0" stroke-width="6" stroke-linecap="round">
+    <rect x="30" y="17" width="22" height="29" rx="11"/>
+    <path d="m43 39 11 11"/>
+  </g>
+</svg>

@@ -1,0 +1,4 @@
+[data-zone="Immune-To"] { --zone: #c6a6ff; }
+[data-zone="Resistant-To"] { --zone: #72eac0; }
+[data-zone="Normally-Damaged"] { --zone: #96caff; }
+[data-zone="Weak-To"] { --zone: #ff999c; }

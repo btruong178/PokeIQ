@@ -3,7 +3,7 @@ import { defaultResponseState } from '../logic/quiz-defaults.js';
 import DropZone from './DropZone.jsx';
 import { charizard, mobileViewport, useExampleBoard, withDragProvider } from '../../../../.storybook/quiz-examples.jsx';
 
-export default {
+const meta = {
     parameters: {
         docs: { description: { component: 'Choose a zone in Controls. In the mobile example, use the picker to add or remove attacks.' } },
     },
@@ -16,6 +16,8 @@ export default {
         TypeMode: { control: 'select', options: ['Single', 'Dual'] },
     },
 };
+
+export default meta;
 
 function BoardExample(args) {
     const [board, dispatch] = useExampleBoard(args.initialBoard);

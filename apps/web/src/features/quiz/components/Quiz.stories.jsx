@@ -2,7 +2,7 @@
 import Quiz from './Quiz.jsx';
 import { withDragProvider } from '../../../../.storybook/quiz-examples.jsx';
 
-export default {
+const meta = {
     parameters: {
         docs: { description: { component: 'Choose a defender, place attacks, and review a round using the bundled type chart.' } },
     },
@@ -10,5 +10,7 @@ export default {
     component: Quiz,
     decorators: [withDragProvider],
 };
+
+export default meta;
 
 export const PlayableRound = {};

@@ -9,10 +9,6 @@
  * @property {number} id - The ID of the type
  */
 /**
- * @typedef {Object} SingleTypeItem - The item for single types
- * @property {module:QuizLogic~TypeItem} type1 - Type data.
- */
-/**
  * @typedef {Object} DualTypeItem - The item for dual types
  * @property {module:QuizLogic~TypeItem} type1 - First type's data.
  * @property {module:QuizLogic~TypeItem} type2 - Second type's data.
@@ -36,7 +32,6 @@
  * @property {number} id - The Pokémon's ID
  * @property {string} name - The Pokémon's name
  * @property {string[]} type - The Pokémon's type(s)
- * @property {module:QuizLogic~SingleTypeItem|module:QuizLogic~DualTypeItem} dmg_data - Damage data keyed by type order.
  */
 
 /**
@@ -45,7 +40,6 @@
  * @property {null} id - No selected Pokémon ID.
  * @property {string} name - Empty display name.
  * @property {string[]} type - Empty list of types.
- * @property {Object} dmg_data - Empty damage data.
  */
 
 /** @typedef {module:QuizLogic~Pokemon|module:QuizLogic~EmptyPokemon} QuizPokemon */
@@ -122,16 +116,25 @@ export function getRandomPokemon() {
 }
 
 /**
- * Convert a bundled roster entry into a defender with display names and damage data.
+ * Convert a bundled roster entry into a defender with display names and ordered types.
  * @param {{id: number, name: string, types: string[]}} entry - Raw roster record.
  * @returns {module:QuizLogic~Pokemon} Defender for the quiz or a preview.
  */
 export function toQuizPokemon({ id, name, types }) {
-    const [first, second] = types;
     return {
         id,
         name: capitalizeFirstLetter(name),
         type: types.map(capitalizeFirstLetter),
-        dmg_data: second ? getDualType(first, second) : { type1: getType(first) },
     };
+}
+
+/**
+ * Resolve the current defender for the header, review and answer key.
+ * @param {Object} selection - Quiz mode, selected types and Pokémon.
+ * @returns {string[]} One or two defending type names in selection order.
+ */
+export function getDefenderTypes({ TypeMode, selectedSingleType, selectedDualType1, selectedDualType2, pokemon }) {
+    if (TypeMode === 'Pokemon') return pokemon.type;
+    if (TypeMode === 'Dual') return [selectedDualType1, selectedDualType2];
+    return [selectedSingleType];
 }

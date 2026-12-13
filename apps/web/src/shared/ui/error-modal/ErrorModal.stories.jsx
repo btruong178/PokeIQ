@@ -3,13 +3,15 @@ import { expect, within } from 'storybook/test';
 import { useState } from 'react';
 import ErrorModal from './ErrorModal.jsx';
 
-export default {
+const meta = {
     parameters: {
         docs: { description: { component: 'Edit the validation message in Controls and use Close to dismiss the error.' } },
     },
     title: 'Utilities/ErrorModal',
     component: ErrorModal,
 };
+
+export default meta;
 
 function ErrorExample({ message }) {
     const [open, setOpen] = useState(false);

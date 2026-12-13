@@ -1,3 +1,4 @@
+import { expect, test } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import App from './App.jsx';
 
@@ -19,4 +20,14 @@ test('Random Mode swaps manual selection for random defender options', () => {
     expect(toggle).toBeChecked();
     expect(screen.queryByLabelText('Choose a Type')).not.toBeInTheDocument();
     expect(screen.getByRole('option', { name: 'Pokemon' })).toBeInTheDocument();
+});
+
+test('turning off random Pokémon mode restores a blank manual selection', () => {
+    render(<App />);
+    const mode = screen.getByLabelText('Type Mode');
+    fireEvent.change(mode, { target: { value: 'Pokemon' } });
+    fireEvent.click(screen.getByRole('switch', { name: 'Random Mode' }));
+    expect(mode).toHaveValue('Single');
+    expect(screen.getByLabelText('Choose a Type')).toHaveValue('');
+    expect(screen.queryByRole('option', { name: 'Pokemon' })).not.toBeInTheDocument();
 });

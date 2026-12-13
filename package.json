@@ -10,7 +10,9 @@
     "storybook": "npm --prefix apps/web run storybook --",
     "storybook:build": "npm --prefix apps/web run storybook:build --",
     "jsdocs": "node JSDocs/build.cjs",
-    "jsdocs:run": "npm run jsdocs && node JSDocs/open.cjs"
+    "jsdocs:run": "npm run jsdocs && node JSDocs/open.cjs",
+    "lint": "npm --prefix apps/web run lint",
+    "release:check": "npm run lint && npm test && npm run build"
   },
   "keywords": [],
   "author": "",

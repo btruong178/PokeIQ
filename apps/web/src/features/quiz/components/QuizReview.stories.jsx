@@ -6,13 +6,15 @@ import { useState } from 'react';
 import AnswerKey from './AnswerKey.jsx';
 import { action } from 'storybook/actions';
 
-export default {
+const meta = {
     parameters: {
         docs: { description: { component: 'Inspect hints, check your placements, or confirm Give up to reveal the answer key.' } },
     },
     title: 'Quiz/QuizReview',
     component: QuizReview,
 };
+
+export default meta;
 
 /** Preserve the board while switching between review and reveal. */
 function ReviewExample({ initialBoard }) {

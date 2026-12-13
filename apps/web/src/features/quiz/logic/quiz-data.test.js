@@ -20,7 +20,7 @@ test('a random Charizard round preserves display names, type order and matchups'
     try {
         const round = getRandomPokemon();
         expect(round).toMatchObject({ id: 6, name: 'Charizard', type: ['Fire', 'Flying'] });
-        const { type1, type2 } = round.dmg_data;
+        const [type1, type2] = round.type.map(getType);
         for (const type of [type1, type2]) {
             expect(type.damage_relations.double_damage_from).toContainEqual({ name: 'rock' });
         }

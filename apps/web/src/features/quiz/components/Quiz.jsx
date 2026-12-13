@@ -6,7 +6,7 @@
 
 import { useReducer, useState } from "react";
 // Logic and handlers
-import { getType, getDualType, getRandomSingleType, getRandomDualType, getRandomPokemon } from "../logic/quiz-data.js";
+import { getDefenderTypes, getType, getDualType, getRandomSingleType, getRandomDualType, getRandomPokemon } from "../logic/quiz-data.js";
 import { defaultPokemon, defaultResponseState } from "../logic/quiz-defaults.js";
 import { userResponseReducer } from "../logic/quiz-response-reducer.js";
 // Components
@@ -42,9 +42,6 @@ function Quiz() {
     const [showModal, setShowModal] = useState(false);
     // Reducer for managing the answer object state
     const [AnswerObject, dispatchAnswerObject] = useReducer(userResponseReducer, defaultResponseState);
-    const handleTypeChange = e => setSelectedSingleType(e.target.value);
-    const handleTypeChange1 = e => setSelectedDualType1(e.target.value);
-    const handleTypeChange2 = e => setSelectedDualType2(e.target.value);
     const showErrorModal = (msg) => {
         setModalMessage(msg);
         setShowModal(true);
@@ -74,11 +71,9 @@ function Quiz() {
         }
     };
 
-    const defenderTypes = {
-        Single: [selectedSingleType],
-        Dual: [selectedDualType1, selectedDualType2],
-        Pokemon: pokemon.type,
-    };
+    const defenderTypes = getDefenderTypes({
+        TypeMode, selectedSingleType, selectedDualType1, selectedDualType2, pokemon,
+    });
 
     const returnToSetup = () => {
         dispatchAnswerObject({ command: "RESET" });
@@ -86,7 +81,7 @@ function Quiz() {
     };
 
     if (phase === "revealed") {
-        return <AnswerKey board={AnswerObject} defenderTypes={defenderTypes[TypeMode]}
+        return <AnswerKey board={AnswerObject} defenderTypes={defenderTypes}
             pokemonName={TypeMode === "Pokemon" ? pokemon.name : null} onNewRound={returnToSetup} />;
     }
 
@@ -101,9 +96,9 @@ function Quiz() {
                     selectedDualType2={selectedDualType2}
                     setRandom={setRandom}
                     setTypeMode={setTypeMode}
-                    handleTypeChange={handleTypeChange}
-                    handleTypeChange1={handleTypeChange1}
-                    handleTypeChange2={handleTypeChange2}
+                    handleTypeChange={setSelectedSingleType}
+                    handleTypeChange1={setSelectedDualType1}
+                    handleTypeChange2={setSelectedDualType2}
                     formHandleSubmit={formHandleSubmit}
                 />
             ) : (
@@ -128,7 +123,7 @@ function Quiz() {
                             TypeMode={TypeMode}
                         />
                     </div>
-                    <QuizReview defenderTypes={defenderTypes[TypeMode]} board={AnswerObject} dispatch={dispatchAnswerObject}
+                    <QuizReview defenderTypes={defenderTypes} board={AnswerObject} dispatch={dispatchAnswerObject}
                         onReveal={() => setPhase("revealed")} />
                 </>
             )}

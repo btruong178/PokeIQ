@@ -10,7 +10,7 @@
     padding: 1.5rem 1rem;
     color: white;
     background: linear-gradient(#080c18aa, #080c18d9),
-        url('../../../assets/images/pokeEvee.png') center top / cover no-repeat, #101521;
+        url('../../../assets/images/pokeEvee.webp') center top / cover no-repeat, #101521;
 }
 
 .form-header {

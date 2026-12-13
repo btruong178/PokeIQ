@@ -2,7 +2,6 @@
  * @file CustomDragLayer component for the quiz.
  * Which provides a custom drag preview for the draggable Pokémon type buttons.
  */
-import React from 'react';
 import { useDragLayer } from 'react-dnd';
 import './CustomDragLayer.css';
 import { styleLookup } from './type-styles.js';

@@ -1,10 +1,6 @@
-.dropzone[data-zone="Immune-To"] { --zone: #c6a6ff; }
-.dropzone[data-zone="Resistant-To"] { --zone: #72eac0; }
-.dropzone[data-zone="Normally-Damaged"] { --zone: #96caff; }
-.dropzone[data-zone="Weak-To"] { --zone: #ff999c; }
+@import '../zone-colors.css';
 
 .dropzone {
-    --zone: #b7c1d6;
     display: flex;
     flex-direction: row;
     justify-content: start;

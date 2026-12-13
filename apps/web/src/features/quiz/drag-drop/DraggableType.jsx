@@ -1,7 +1,7 @@
 /**
  * @file DraggableType component for the quiz.
  */
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { useDrag } from 'react-dnd';
 import { getEmptyImage } from 'react-dnd-html5-backend';
 import './DraggableType.css';
@@ -43,7 +43,6 @@ const DraggableType = ({ type, multiplier, dispatchAnswerObject, TypeMode, pokem
     // Handle click event to send the type back to the unSelected zone
     const sendBacktoUnSelectedOnClick = () => {
         if (multiplier === "N/A") {
-            console.log("Type is already in unSelected");
             return;
         }
         dispatchAnswerObject({
@@ -70,16 +69,18 @@ const DraggableType = ({ type, multiplier, dispatchAnswerObject, TypeMode, pokem
                 multiplier === 'N/A' ? 'unselected' : '',
                 collectObject.isDragging ? 'dragging' : ''
             ].join(' ')}
-            onClick={isMobile ? undefined : sendBacktoUnSelectedOnClick}
         >
-            {type}
+            {!isMobile && multiplier !== "N/A" ? (
+                <button className="return-type" aria-label={`Return ${type} to Unselected`} onClick={sendBacktoUnSelectedOnClick}>
+                    {type}
+                </button>
+            ) : type}
             {multiplier !== "N/A" && (
                 <Button
                     className={buttonStyle}
                     size="sm"
                     onClick={(e) => {
                         e.stopPropagation();
-                        console.log("Clicked on multiplier:", multiplier);
                         if ((TypeMode === "Dual") || (TypeMode === "Pokemon" && pokemon.type.length > 1)) {
                             dispatchAnswerObject({
                                 command: 'SWITCH_MULTIPLIER',
