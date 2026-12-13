@@ -113,14 +113,11 @@ dist
 # Docusaurus cache and generated files
 .docusaurus
 
-# Serverless directories
-.serverless/
+# Generated JSDoc site (build with `npm run jsdocs`)
+/JSDocs/generated/
 
 # FuseBox cache
 .fusebox/
-
-# DynamoDB Local files
-.dynamodb/
 
 # TernJS port file
 .tern-port
@@ -148,6 +145,3 @@ storybook-static
 # DS_Store file
 .DS_Store
 **/.DS_Store
-
-# Generated JSDoc sites (rebuild with npm run jsdocs)
-/JSDocs/generated/

@@ -1,10 +1,10 @@
 /**
  * @file ErrorModal component for PokeIQ
  */
-import 'shared/ui/error-modal/ErrorModal.css';
+import 'shared/ui/quiz-dialog.css';
+import { Button, Modal } from 'react-bootstrap';
 
 /**
- * @memberof module:Backend-Utils
  * @description
  * Component to display an error message in a user friendly interface.
  * @param {Object} props - Modal options.
@@ -14,12 +14,18 @@ import 'shared/ui/error-modal/ErrorModal.css';
  */
 const ErrorModal = ({ message, onClose }) => {
     return (
-        <div className="error-modal-overlay">
-            <div className="error-modal-content">
-                <p>{message}</p>
-                <button onClick={onClose}>Close</button>
-            </div>
-        </div>
+        <Modal className="quiz-dialog quiz-warning" show centered scrollable onHide={onClose}
+            aria-labelledby="validation-title" aria-describedby="validation-message">
+            <Modal.Header closeButton>
+                <Modal.Title id="validation-title">Check your selection</Modal.Title>
+            </Modal.Header>
+            <Modal.Body>
+                <p id="validation-message" className="quiz-note mb-0">{message}</p>
+            </Modal.Body>
+            <Modal.Footer>
+                <Button onClick={onClose}>Close</Button>
+            </Modal.Footer>
+        </Modal>
     );
 };
 
