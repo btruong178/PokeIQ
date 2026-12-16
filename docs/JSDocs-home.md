@@ -1,4 +1,4 @@
-# JSDoc guide for PokeIQ
+<h1><img src="banners/jsdoc.svg" width="100%" alt="JSDoc guide for PokeIQ"></h1>
 
 JSDoc turns comments in the JavaScript and React source into an HTML reference. Use it to look up what a function returns, which props a component accepts, or how the quiz represents a board. For interactive examples of those components, use Storybook.
 

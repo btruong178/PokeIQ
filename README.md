@@ -1,4 +1,4 @@
-# PokeIQ
+<h1><img src="docs/banners/pokeiq.svg" width="100%" alt="PokeIQ"></h1>
 
 PokeIQ is a static app for practicing Pokémon type matchups. Choose a single type, a dual type, or a random Pokémon and place attacking types into effectiveness groups.
 
