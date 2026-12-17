@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 180" width="960" height="180">
+  <title>PokeIQ</title>
+  <defs>
+    <radialGradient id="sky" cx="68%" cy="100%" r="76%">
+      <stop stop-color="#695370"/>
+      <stop offset="1" stop-color="#101521"/>
+    </radialGradient>
+    <clipPath id="edge"><rect width="960" height="180" rx="14"/></clipPath>
+    <path id="star" fill="#ffda85" d="M0-11Q1-1 10 0Q1 1 0 11Q-1 1-10 0Q-1-1 0-11"/>
+    <path id="pine" d="M0 0L-6 15H-3L-10 26H-6L-14 40H14L6 26H10L3 15H6Z"/>
+    <g id="grove">
+      <use xlink:href="#pine" transform="translate(0 15) scale(1.45)"/>
+      <use xlink:href="#pine" transform="translate(22 0) scale(2)"/>
+      <use xlink:href="#pine" transform="translate(46 32)"/>
+      <use xlink:href="#pine" transform="translate(62 19) scale(1.25)"/>
+    </g>
+    <linearGradient id="water" x2="0" y2="1"><stop stop-color="#91edff"/><stop offset="1" stop-color="#5291ff"/></linearGradient>
+     <linearGradient id="flame" x2="0" y2="1"><stop stop-color="#ffd16a"/><stop offset="1" stop-color="#ff6452"/></linearGradient>
+     <linearGradient id="grass" x2="0" y2="1"><stop stop-color="#a9f885"/><stop offset="1" stop-color="#45ddb3"/></linearGradient>
+     <circle id="badge" r="64" fill="#111a2f" stroke-width="4"/>
+  </defs>
+  <g clip-path="url(#edge)">
+    <rect width="960" height="180" fill="url(#sky)"/>
+    <g fill="none" stroke="#d5efff" opacity=".14">
+      <circle cx="698" cy="95" r="178"/>
+      <circle cx="698" cy="95" r="188" stroke-dasharray="1 8" stroke-width="4"/>
+      <circle cx="698" cy="95" r="232"/>
+    </g>
+    <g fill="#bfe8ff">
+      <circle cx="46" cy="42" r="2"/><circle cx="103" cy="43" r="1.6"/><circle cx="210" cy="16" r="1.6"/>
+      <circle cx="425" cy="151" r="2"/><circle cx="390" cy="23" r="2"/><circle cx="553" cy="19" r="1.5"/>
+      <circle cx="647" cy="60" r="2.2"/><circle cx="758" cy="46" r="1.7"/><circle cx="866" cy="22" r="2"/>
+      <circle cx="925" cy="54" r="1.5"/><circle cx="672" cy="127" r="1.8"/><circle cx="179" cy="25" r="1.5"/>
+    </g>
+    <use xlink:href="#star" transform="translate(111 29) scale(.65)"/>
+    <use xlink:href="#star" transform="translate(505 111)"/>
+    <use xlink:href="#star" transform="translate(471 43) scale(.7)"/>
+    <use xlink:href="#star" transform="translate(556 32) scale(.7)"/>
+    <use xlink:href="#star" transform="translate(858 46)"/>
+    <use xlink:href="#star" transform="translate(899 46) scale(.5)"/>
+    <path fill="#303751" d="M0 93L70 57L154 118L187 103L220 114L248 100L332 152L456 177L620 157L738 92L770 115L826 99L902 63L960 112V180H0Z"/>
+    <path fill="#202940" d="M0 105L62 121L112 94L180 143L246 127L394 180H0ZM575 180L708 142L779 149L863 100L960 128V180Z"/>
+    <g fill="#0b1120">
+      <use xlink:href="#grove" transform="translate(8 67)"/>
+      <use xlink:href="#grove" transform="translate(99 114) scale(.75)"/>
+      <use xlink:href="#grove" transform="translate(950 65) scale(-1.1 1.1)"/>
+      <use xlink:href="#grove" transform="translate(830 103) scale(.8)"/>
+      <path d="M0 121Q72 123 155 153T332 180H0ZM960 116Q902 127 830 154T632 180H960Z"/>
+    </g>
+    <g font-family="Arial, Helvetica, sans-serif" font-weight="700">
+      <text x="132" y="121" font-size="94" letter-spacing="-3" fill="#ffda85">PokeIQ</text>
+    </g>
+    <g transform="translate(218 0)">
+      <g transform="translate(378 92) scale(.64) rotate(-12)">
+       <use xlink:href="#badge" stroke="#78caff"/>
+       <path d="M0-42 C-8-24-30-8-30 9A30 30 0 0 0 30 9C30-8 8-24 0-42" fill="url(#water)"/>
+       <path d="M-18 7Q-18 22-5 26" fill="none" stroke="#ddfaff" stroke-width="6" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(480 86) scale(.86)">
+       <use xlink:href="#badge" stroke="#ff9862"/>
+       <path d="M-3-46 Q-1-27-17-12 L-21-25 C-47 14-24 40 1 40 C32 40 44 5 21-20 Q22-10 14-6 Q17-31-3-46" fill="url(#flame)"/>
+       <path fill="#fff1ae" d="M-1 39C-24 28-4 13-2 1Q27 28-1 39"/>
+      </g>
+      <g transform="translate(582 92) scale(.64) rotate(12)">
+       <use xlink:href="#badge" stroke="#72eac0"/>
+       <path d="M-27 24Q-54-23 14-30L31-38Q43 39-21 30Q10 3 19-18Q-4 10-27 24" fill="url(#grass)"/>
+       <path d="M-32 36L2 0" fill="none" stroke="#72eac0" stroke-width="6" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g>
+</svg>

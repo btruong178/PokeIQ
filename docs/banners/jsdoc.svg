@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 180" width="960" height="180">
+  <title>JSDoc guide for PokeIQ</title>
+  <defs>
+    <radialGradient id="sky" cx="68%" cy="100%" r="76%">
+      <stop stop-color="#2c796f"/>
+      <stop offset="1" stop-color="#101521"/>
+    </radialGradient>
+    <clipPath id="edge"><rect width="960" height="180" rx="14"/></clipPath>
+    <path id="star" fill="#ffda85" d="M0-11Q1-1 10 0Q1 1 0 11Q-1 1-10 0Q-1-1 0-11"/>
+    <path id="pine" d="M0 0L-6 15H-3L-10 26H-6L-14 40H14L6 26H10L3 15H6Z"/>
+    <g id="grove">
+      <use xlink:href="#pine" transform="translate(0 15) scale(1.45)"/>
+      <use xlink:href="#pine" transform="translate(22 0) scale(2)"/>
+      <use xlink:href="#pine" transform="translate(46 32)"/>
+      <use xlink:href="#pine" transform="translate(62 19) scale(1.25)"/>
+    </g>
+  </defs>
+  <g clip-path="url(#edge)">
+    <rect width="960" height="180" fill="url(#sky)"/>
+    <g fill="none" stroke="#d5efff" opacity=".14">
+      <circle cx="698" cy="95" r="178"/>
+      <circle cx="698" cy="95" r="188" stroke-dasharray="1 8" stroke-width="4"/>
+      <circle cx="698" cy="95" r="232"/>
+    </g>
+    <g fill="#bfe8ff">
+      <circle cx="46" cy="42" r="2"/><circle cx="103" cy="43" r="1.6"/><circle cx="210" cy="16" r="1.6"/>
+      <circle cx="425" cy="151" r="2"/><circle cx="390" cy="23" r="2"/><circle cx="553" cy="19" r="1.5"/>
+      <circle cx="647" cy="60" r="2.2"/><circle cx="758" cy="46" r="1.7"/><circle cx="866" cy="22" r="2"/>
+      <circle cx="925" cy="54" r="1.5"/><circle cx="672" cy="127" r="1.8"/><circle cx="179" cy="25" r="1.5"/>
+    </g>
+    <use xlink:href="#star" transform="translate(111 29) scale(.65)"/>
+    <use xlink:href="#star" transform="translate(505 111)"/>
+    <use xlink:href="#star" transform="translate(471 43) scale(.7)"/>
+    <use xlink:href="#star" transform="translate(556 32) scale(.7)"/>
+    <use xlink:href="#star" transform="translate(858 46)"/>
+    <use xlink:href="#star" transform="translate(899 46) scale(.5)"/>
+    <path fill="#1e424b" d="M0 93L70 57L154 118L187 103L220 114L248 100L332 152L456 177L620 157L738 92L770 115L826 99L902 63L960 112V180H0Z"/>
+    <path fill="#142a36" d="M0 105L62 121L112 94L180 143L246 127L394 180H0ZM575 180L708 142L779 149L863 100L960 128V180Z"/>
+    <g fill="#0b1120">
+      <use xlink:href="#grove" transform="translate(8 67)"/>
+      <use xlink:href="#grove" transform="translate(99 114) scale(.75)"/>
+      <use xlink:href="#grove" transform="translate(950 65) scale(-1.1 1.1)"/>
+      <use xlink:href="#grove" transform="translate(830 103) scale(.8)"/>
+      <path d="M0 121Q72 123 155 153T332 180H0ZM960 116Q902 127 830 154T632 180H960Z"/>
+    </g>
+    <g font-family="Arial, Helvetica, sans-serif" font-weight="700">
+      <text x="132" y="94" font-size="68" letter-spacing="-3" fill="#85f6ce">JSDoc</text>
+      <text x="136" y="134" font-size="29" fill="#f3f6ff">guide for PokeIQ</text>
+    </g>
+    <g transform="translate(218 0)">
+      <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path d="M366 66L341 91L366 116M594 66L619 91L594 116" stroke="#72eac0" stroke-width="10"/>
+        <rect x="395" y="37" width="170" height="116" rx="14" fill="#0b1120"/>
+        <rect x="395" y="30" width="170" height="116" rx="14" fill="#111a2f" stroke="#92f3d0" stroke-width="3"/>
+        <path d="M397 59H563" stroke="#344460" stroke-width="2"/>
+        <g stroke="none">
+          <circle cx="412" cy="45" r="4" fill="#ff9377"/>
+          <circle cx="426" cy="45" r="4" fill="#ffda85"/>
+          <circle cx="440" cy="45" r="4" fill="#72eac0"/>
+        </g>
+        <g stroke-width="7">
+          <path d="M416 78H447M416 128H432" stroke="#ffda85"/>
+          <path d="M461 78H520M434 111H463" stroke="#72eac0"/>
+          <path d="M434 95H480M478 111H512" stroke="#84baff"/>
+          <path d="M496 95H542" stroke="#ed9ed4"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
