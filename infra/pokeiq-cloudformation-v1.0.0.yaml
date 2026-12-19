@@ -1,9 +1,12 @@
 # PokeIQ | Static React hosting on AWS (commercial partition)
 #
-# Private S3 bucket served through CloudFront (origin access control) over HTTPS,
-# with Route 53 alias records and an optional ACM certificate.
-# Requires an existing public Route 53 hosted zone. A new certificate can only
-# be created in us-east-1; otherwise supply an existing us-east-1 certificate ARN.
+# CloudFront serves the static site over HTTPS from a private S3 bucket.
+# Origin Access Control signs origin requests, and the bucket policy limits
+# reads to this distribution. Route 53 aliases one hostname to CloudFront.
+#
+# The public hosted zone and built site files are outside the stack's scope.
+# TLS uses a DNS-validated ACM certificate created in us-east-1 or an existing
+# certificate from that region. CloudFront serves index.html at the site root.
 
 AWSTemplateFormatVersion: '2010-09-09'
 Description: Private S3 and CloudFront hosting for PokeIQ with Route 53 and ACM.
@@ -19,7 +22,7 @@ Metadata:
         Parameters: [ExistingCertificateArn]
 
 Parameters:
-  # Required: a single public hostname (no scheme, path, or trailing dot).
+  # The DNS hostname identifies the same site in ACM, CloudFront, and Route 53.
   SiteDomainName:
     Type: String
     MaxLength: 253
@@ -27,13 +30,12 @@ Parameters:
     ConstraintDescription: Enter one lowercase DNS hostname, such as pokeiq.com.
     Description: Public hostname used by the certificate, CloudFront, and Route 53.
 
-  # Required: ID of an existing public Route 53 hosted zone.
+  # The stack adds alias records to an existing public hosted zone.
   HostedZoneId:
     Type: AWS::Route53::HostedZone::Id
     Description: Public hosted zone in this account that serves SiteDomainName.
 
-  # Optional: blank creates a certificate in this stack (us-east-1 only);
-  # otherwise supply an issued us-east-1 certificate ARN.
+  # The certificate is either created in us-east-1 or supplied by ARN.
   ExistingCertificateArn:
     Type: String
     Default: ''
@@ -53,12 +55,12 @@ Conditions:
 Resources:
   SiteBucket:
     Type: AWS::S3::Bucket
-    # Contents are a rebuildable artifact; the bucket must be empty to delete.
+    # Stack deletion removes the empty bucket; site objects are build artifacts.
     DeletionPolicy: Delete
-    # Retain the old bucket if an update replaces it.
+    # Replacement retains the original bucket and any objects it contains.
     UpdateReplacePolicy: Retain
     Properties:
-      # No BucketName: CloudFormation assigns the physical name.
+      # CloudFormation generates the bucket name to avoid naming collisions.
       PublicAccessBlockConfiguration:
         BlockPublicAcls: true
         IgnorePublicAcls: true
@@ -139,7 +141,7 @@ Resources:
 
   SiteDnsRecords:
     Type: AWS::Route53::RecordSetGroup
-    # Create DNS records after the bucket policy is in place.
+    # The alias records depend on the policy that grants CloudFront origin access.
     DependsOn: SiteBucketPolicy
     Properties:
       HostedZoneId: !Ref HostedZoneId
