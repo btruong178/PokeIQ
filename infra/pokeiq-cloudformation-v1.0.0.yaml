@@ -1,0 +1,178 @@
+# PokeIQ | Static React hosting on AWS (commercial partition)
+#
+# CloudFront serves the static site over HTTPS from a private S3 bucket.
+# Origin Access Control signs origin requests, and the bucket policy limits
+# reads to this distribution. Route 53 aliases one hostname to CloudFront.
+#
+# The public hosted zone and built site files are outside the stack's scope.
+# TLS uses a DNS-validated ACM certificate created in us-east-1 or an existing
+# certificate from that region. CloudFront serves index.html at the site root.
+
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Private S3 and CloudFront hosting for PokeIQ with Route 53 and ACM.
+
+Metadata:
+  AWS::CloudFormation::Interface:
+    ParameterGroups:
+      - Label:
+          default: Required domain and DNS
+        Parameters: [SiteDomainName, HostedZoneId]
+      - Label:
+          default: Optional existing certificate
+        Parameters: [ExistingCertificateArn]
+
+Parameters:
+  # The DNS hostname identifies the same site in ACM, CloudFront, and Route 53.
+  SiteDomainName:
+    Type: String
+    MaxLength: 253
+    AllowedPattern: '[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+'
+    ConstraintDescription: Enter one lowercase DNS hostname, such as pokeiq.com.
+    Description: Public hostname used by the certificate, CloudFront, and Route 53.
+
+  # The stack adds alias records to an existing public hosted zone.
+  HostedZoneId:
+    Type: AWS::Route53::HostedZone::Id
+    Description: Public hosted zone in this account that serves SiteDomainName.
+
+  # The certificate is either created in us-east-1 or supplied by ARN.
+  ExistingCertificateArn:
+    Type: String
+    Default: ''
+    AllowedPattern: '^(?:|arn:aws:acm:us-east-1:[0-9]{12}:certificate/[0-9a-fA-F-]+)$'
+    Description: Existing ACM certificate ARN, or blank to create and DNS-validate one.
+
+Rules:
+  NewCertificateMustBeInVirginia:
+    RuleCondition: !Equals [!Ref ExistingCertificateArn, '']
+    Assertions:
+      - Assert: !Equals [!Ref 'AWS::Region', us-east-1]
+        AssertDescription: Deploy in us-east-1 to create a CloudFront certificate, or supply an existing us-east-1 certificate ARN.
+
+Conditions:
+  CreateCertificate: !Equals [!Ref ExistingCertificateArn, '']
+
+Resources:
+  SiteBucket:
+    Type: AWS::S3::Bucket
+    # Stack deletion removes the empty bucket; site objects are build artifacts.
+    DeletionPolicy: Delete
+    # Replacement retains the original bucket and any objects it contains.
+    UpdateReplacePolicy: Retain
+    Properties:
+      # CloudFormation generates the bucket name to avoid naming collisions.
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        IgnorePublicAcls: true
+        BlockPublicPolicy: true
+        RestrictPublicBuckets: true
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+
+  SiteCertificate:
+    Type: AWS::CertificateManager::Certificate
+    Condition: CreateCertificate
+    Properties:
+      DomainName: !Ref SiteDomainName
+      ValidationMethod: DNS
+      DomainValidationOptions:
+        - DomainName: !Ref SiteDomainName
+          HostedZoneId: !Ref HostedZoneId
+
+  SiteOriginAccessControl:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        # Name derived from the unique stack ID.
+        Name: !Sub
+          - 'pokeiq-s3-${StackUuid}'
+          - StackUuid: !Select [2, !Split ['/', !Ref 'AWS::StackId']]
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  SiteDistribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        IPV6Enabled: true
+        Comment: !Ref 'AWS::StackName'
+        Aliases:
+          - !Ref SiteDomainName
+        DefaultRootObject: index.html
+        Origins:
+          - Id: SiteS3Origin
+            DomainName: !GetAtt SiteBucket.RegionalDomainName
+            OriginAccessControlId: !Ref SiteOriginAccessControl
+            # S3 API endpoint with OAC (no static website hosting or legacy OAI).
+            S3OriginConfig:
+              OriginAccessIdentity: ''
+        DefaultCacheBehavior:
+          TargetOriginId: SiteS3Origin
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods: [GET, HEAD]
+          CachedMethods: [GET, HEAD]
+          # AWS managed CachingOptimized policy (edge caching with Gzip/Brotli).
+          CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+        ViewerCertificate:
+          AcmCertificateArn: !If [CreateCertificate, !Ref SiteCertificate, !Ref ExistingCertificateArn]
+          SslSupportMethod: sni-only
+          MinimumProtocolVersion: TLSv1.2_2025
+
+  SiteBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref SiteBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          # Read-only access for this distribution via OAC.
+          - Sid: AllowThisCloudFrontDistributionToRead
+            Effect: Allow
+            Principal:
+              Service: cloudfront.amazonaws.com
+            Action: s3:GetObject
+            Resource: !Sub '${SiteBucket.Arn}/*'
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${SiteDistribution}'
+
+  SiteDnsRecords:
+    Type: AWS::Route53::RecordSetGroup
+    # The alias records depend on the policy that grants CloudFront origin access.
+    DependsOn: SiteBucketPolicy
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      RecordSets:
+        - Name: !Ref SiteDomainName
+          Type: A
+          AliasTarget:
+            DNSName: !GetAtt SiteDistribution.DomainName
+            # Fixed hosted zone ID used for all CloudFront alias targets.
+            HostedZoneId: Z2FDTNDATAQYW2
+            EvaluateTargetHealth: false
+        - Name: !Ref SiteDomainName
+          Type: AAAA
+          AliasTarget:
+            DNSName: !GetAtt SiteDistribution.DomainName
+            HostedZoneId: Z2FDTNDATAQYW2
+            EvaluateTargetHealth: false
+
+Outputs:
+  BucketName:
+    Description: Private S3 bucket holding the built site files.
+    Value: !Ref SiteBucket
+  DistributionId:
+    Description: AWS-assigned CloudFront distribution ID.
+    Value: !Ref SiteDistribution
+  CloudFrontUrl:
+    Description: AWS-assigned CloudFront hostname over HTTPS.
+    Value: !Sub 'https://${SiteDistribution.DomainName}'
+  SiteUrl:
+    Description: Public URL visitors should use.
+    Value: !Sub 'https://${SiteDomainName}'
+  CertificateArn:
+    Description: Public ACM certificate used by CloudFront.
+    Value: !If [CreateCertificate, !Ref SiteCertificate, !Ref ExistingCertificateArn]

@@ -1,4 +1,4 @@
-# Storybook guide for PokeIQ
+<h1><img src="banners/storybook.svg" width="100%" alt="Storybook guide for PokeIQ"></h1>
 
 Storybook lets you run React components in isolation. A **story** opens a component in a particular state, such as a perfect score or a partially filled board. You can inspect that state without playing through a quiz first. For function signatures and data structures, see the [JSDoc guide](JSDocs-home.md).
 
