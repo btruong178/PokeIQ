@@ -60,6 +60,18 @@ Resources:
     # Replacement retains the original bucket and any objects it contains.
     UpdateReplacePolicy: Retain
     Properties:
+      # Versioning preserves overwritten builds for rollback. After first enabling
+      # versioning, wait 15 minutes before uploading or deleting site objects.
+      VersioningConfiguration:
+        Status: Enabled
+      LifecycleConfiguration:
+        TransitionDefaultMinimumObjectSize: all_storage_classes_128K
+        Rules:
+          - Id: Delete noncurrent versions after 30 days
+            Status: Enabled
+            NoncurrentVersionExpiration:
+              NoncurrentDays: 30
+            ExpiredObjectDeleteMarker: true
       # CloudFormation generates the bucket name to avoid naming collisions.
       PublicAccessBlockConfiguration:
         BlockPublicAcls: true
